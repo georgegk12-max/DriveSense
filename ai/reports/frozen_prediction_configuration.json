@@ -1,0 +1,60 @@
+{
+    "finalization_version": "1.0.0",
+    "configuration_status": "frozen_experimental",
+    "dataset_fingerprint": "e02193b8342094da50fa47f3100ac59f79d51fbb5784b84f9c957ee5060e68b7",
+    "checkpoint_fingerprint": "742fcdd0465cf58969ec1dabec1bd642aaf728b4f272c5303d327690eff42dbe",
+    "prediction_horizon_seconds": 60,
+    "prediction_stride_seconds": 5,
+    "current_fault_suppression": "observed_sensor_threshold",
+    "diagnostic_rules_independent": true,
+    "real_vehicle_approved": false,
+    "targets": {
+        "overheating_risk": {
+            "method": "hybrid_and",
+            "selection_objective": "recall_at_least_0.70",
+            "ai_threshold": 0.9800814390182495,
+            "persistence_windows": 3,
+            "physical_margin_threshold": 0.0
+        },
+        "low_voltage_risk": {
+            "method": "hybrid_and",
+            "selection_objective": "maximum_f2",
+            "ai_threshold": 0.9426746368408203,
+            "persistence_windows": 1,
+            "physical_margin_threshold": 0.0
+        },
+        "high_voltage_risk": {
+            "method": "hybrid_and",
+            "selection_objective": "maximum_f1",
+            "ai_threshold": 0.9544391632080078,
+            "persistence_windows": 1,
+            "physical_margin_threshold": 0.0
+        }
+    },
+    "validation_summary": {
+        "linear_projection": {
+            "eligible_events": 100,
+            "detected_events": 91,
+            "missed_events": 9,
+            "event_recall": 0.91,
+            "false_warning_episodes": 101,
+            "post_event_warning_episodes": 18
+        },
+        "neural_network": {
+            "eligible_events": 100,
+            "detected_events": 86,
+            "missed_events": 14,
+            "event_recall": 0.86,
+            "false_warning_episodes": 109,
+            "post_event_warning_episodes": 11
+        },
+        "hybrid_and": {
+            "eligible_events": 100,
+            "detected_events": 89,
+            "missed_events": 11,
+            "event_recall": 0.89,
+            "false_warning_episodes": 47,
+            "post_event_warning_episodes": 8
+        }
+    }
+}

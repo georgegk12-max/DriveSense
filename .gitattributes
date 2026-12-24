@@ -1,0 +1,2 @@
+ai/reports/*.json -text whitespace=cr-at-eol
+ai/embedded/*.h -text whitespace=cr-at-eol

@@ -1,0 +1,132 @@
+{
+    "validation_stage": "19.10.4",
+    "validation_version": "1.0.0",
+    "native_inference_validation": "passed",
+    "model_version": "0.1.0",
+    "architecture": [
+        108,
+        64,
+        32,
+        16,
+        3
+    ],
+    "parameter_count": 9635,
+    "numeric_payload_bytes": 40403,
+    "desktop_executable_bytes": 329728,
+    "validation_samples": 1024,
+    "validation_partition": "validation",
+    "parity": {
+        "normalization": {
+            "values_compared": 110592,
+            "maximum_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "absolute_tolerance": 1e-06,
+            "relative_tolerance": 1e-05,
+            "exact_matches": 110592,
+            "worst_sample_index": 0,
+            "worst_column_index": 0
+        },
+        "logits": {
+            "values_compared": 3072,
+            "maximum_absolute_error": 3.814697265625e-06,
+            "mean_absolute_error": 2.806173142744228e-07,
+            "absolute_tolerance": 0.0001,
+            "relative_tolerance": 1e-05,
+            "exact_matches": 752,
+            "worst_sample_index": 251,
+            "worst_column_index": 2
+        },
+        "scores": {
+            "values_compared": 3072,
+            "maximum_absolute_error": 2.980232238769531e-07,
+            "mean_absolute_error": 2.4086267297936994e-08,
+            "absolute_tolerance": 1e-05,
+            "relative_tolerance": 1e-05,
+            "exact_matches": 735,
+            "worst_sample_index": 599,
+            "worst_column_index": 1
+        },
+        "threshold_decisions_compared": 3072,
+        "threshold_decision_mismatches": 0,
+        "per_target": {
+            "overheating_risk": {
+                "scores_compared": 1024,
+                "maximum_score_error": 2.384185791015625e-07,
+                "mean_score_error": 1.9996699851532185e-08,
+                "ai_threshold": 0.9800814390182495,
+                "reference_positive_decisions": 65,
+                "native_positive_decisions": 65,
+                "decision_mismatches": 0
+            },
+            "low_voltage_risk": {
+                "scores_compared": 1024,
+                "maximum_score_error": 2.980232238769531e-07,
+                "mean_score_error": 2.4802809174984813e-08,
+                "ai_threshold": 0.9426746368408203,
+                "reference_positive_decisions": 38,
+                "native_positive_decisions": 38,
+                "decision_mismatches": 0
+            },
+            "high_voltage_risk": {
+                "scores_compared": 1024,
+                "maximum_score_error": 1.7881393432617188e-07,
+                "mean_score_error": 2.745929286729399e-08,
+                "ai_threshold": 0.9544391632080078,
+                "reference_positive_decisions": 34,
+                "native_positive_decisions": 34,
+                "decision_mismatches": 0
+            }
+        }
+    },
+    "desktop_timing": {
+        "mean_inference_us": 6.801,
+        "minimum_inference_us": 5.9,
+        "maximum_inference_us": 102.1,
+        "total_inference_ms": 6.964,
+        "estimated_inferences_per_second": 147037.20041170417,
+        "platform": "Windows x64",
+        "includes_normalization": true,
+        "includes_file_io": false,
+        "esp32_performance_measured": false
+    },
+    "native_unit_tests_passed": true,
+    "native_cpp_execution_verified": true,
+    "native_normalization_parity_verified": true,
+    "native_logit_parity_verified": true,
+    "native_score_parity_verified": true,
+    "native_ai_threshold_parity_verified": true,
+    "original_artifacts_unchanged": true,
+    "model_retrained": false,
+    "thresholds_modified": false,
+    "independent_test_re_evaluated": false,
+    "embedded_feature_extraction_verified": false,
+    "embedded_hybrid_decisions_verified": false,
+    "esp32_inference_verified": false,
+    "real_vehicle_approved": false,
+    "ready_for_embedded_feature_extraction": true,
+    "artifact_fingerprints": {
+        "drivesense_model_data.h": "fa745146801bc664fd08c7f35a29cb89e482b860192ece223a1fb10210e8651e",
+        "drivesense_inference.h": "8be185beb68efdb5e5d564998da0864c62fd965f387bdf5f1f71171145f4ec02",
+        "test_inference.cpp": "a8bae3d243d7f0803ce2f71190068a75c230ea37b917d00a790a7fe7d24223e1",
+        "test_inference.exe": "9d47fd68f5bc821cd407c940f3230a636e88ec619c4bb4a6bdadf28098df2f09",
+        "embedded_model_manifest.json": "ce4509570d88973fac9ecf381fa1a33e2fe312a92097f57c157fd2b7f07b85d4",
+        "embedded_test_vectors.npz": "5d23f0bc1536dae8aca7a957d18aa4f4b6be1e3916a4bf07a46ff1175a44fa89",
+        "frozen_prediction_configuration.json": "bfdeedb83c5693348f6df02a77182a1cfac444485e38a4704e0573a7a594d694",
+        "embedded_export_report.json": "7f20f6b7d037233f356df98a7da3bcf7cb8d86d3a7ecc6c412188eec78ca14c6",
+        "independent_test_evaluation.json": "ad7695eb967a07f90a72ca41a486319a854c773c84ea5caa6023278cd5a06f22",
+        "drivesense_best.pt": "742fcdd0465cf58969ec1dabec1bd642aaf728b4f272c5303d327690eff42dbe",
+        "normalized_features.npz": "e02193b8342094da50fa47f3100ac59f79d51fbb5784b84f9c957ee5060e68b7"
+    },
+    "execution_time_seconds": 1.258,
+    "limitations": [
+        "Native execution verified on Windows x64 only",
+        "Parity evaluated on sampled validation vectors",
+        "Executable freshness checked using timestamps",
+        "Compiler-specific floating point differences remain possible",
+        "Desktop timing is not representative of ESP32 timing",
+        "Raw feature vectors reconstructed from normalized features",
+        "Temporal feature extraction not yet implemented in C++",
+        "Hybrid warning logic not yet implemented in C++",
+        "Real vehicle validation not performed"
+    ]
+}

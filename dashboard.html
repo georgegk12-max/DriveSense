@@ -1,0 +1,2781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveSense V1 | Engineering Dashboard</title>
+
+<style>
+:root {
+    --bg: #090f1b;
+    --sidebar: #0c1422;
+    --panel: #111b2b;
+    --border: #26364b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --orange: #fb923c;
+    --purple: #a78bfa;
+    --red: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+button, select, input, a {
+    font: inherit;
+}
+
+button, select, input, .button {
+    background: #17263a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+button, select, .button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled), .button:hover {
+    border-color: var(--blue);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 225px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 26px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    padding: 0 10px;
+}
+
+.brand span { color: var(--blue); }
+
+.brand-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 8px 10px 28px;
+    line-height: 1.6;
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 10px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    text-align: left;
+    color: var(--muted);
+    margin-bottom: 5px;
+    padding: 13px 12px;
+}
+
+.nav-button.active {
+    background: #132c40;
+    border-color: #244a63;
+    color: var(--blue);
+}
+
+.nav-icon {
+    font-size: 19px;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 12px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.main {
+    margin-left: 225px;
+    padding: 26px 30px;
+    max-width: 1900px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.topbar-right, .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+h1 {
+    font-size: 29px;
+    margin: 0 0 6px;
+    letter-spacing: -.7px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.subtitle, .muted, .caption {
+    color: var(--muted);
+}
+
+.subtitle { font-size: 13px; }
+
+.caption {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.status {
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 12px;
+    white-space: nowrap;
+    background: var(--panel);
+    color: var(--muted);
+}
+
+.status.live { color: var(--green); }
+.status.warning { color: var(--orange); }
+.status.offline { color: var(--red); }
+
+.banner {
+    background: #102033;
+    border: 1px solid #24445e;
+    border-radius: 10px;
+    color: #a5c7df;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.section { margin-bottom: 18px; }
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.metric-value {
+    font-size: 29px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.unit {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.blue { color: var(--blue); }
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+.purple { color: var(--purple); }
+.red { color: var(--red); }
+
+.gauge {
+    text-align: center;
+}
+
+.gauge svg {
+    display: block;
+    width: 100%;
+    max-width: 310px;
+    margin: auto;
+}
+
+.gauge-label {
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    color: var(--muted);
+}
+
+.gauge-status {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.progress-track {
+    height: 6px;
+    border-radius: 10px;
+    background: var(--border);
+    overflow: hidden;
+    margin-top: 14px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--blue);
+    border-radius: 10px;
+    transition: width .4s ease;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.panel-header h2 { margin: 0; }
+
+.sensor-group {
+    margin-bottom: 18px;
+}
+
+.sensor-card {
+    background: #0d1726;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.sensor-card .metric-value {
+    font-size: 23px;
+}
+
+.sensor-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.sensor-valid { color: var(--green); }
+.sensor-stale { color: var(--orange); }
+.sensor-invalid { color: var(--red); }
+
+canvas {
+    width: 100%;
+    height: 210px;
+    display: block;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+th, td {
+    padding: 13px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+tbody tr:hover {
+    background: #162337;
+}
+
+tbody tr.selected {
+    background: #173047;
+}
+
+.empty {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.alert {
+    padding: 14px;
+    background: #0c1726;
+    border-left: 3px solid var(--muted);
+    border-radius: 7px;
+    margin-bottom: 9px;
+    line-height: 1.6;
+}
+
+.alert.warning {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.alert.critical {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.alert.normal {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.alert.advisory {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.start-button {
+    color: var(--green);
+    background: #12382d;
+}
+
+.end-button {
+    color: var(--red);
+    background: #382027;
+}
+
+.message {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.trip-metric {
+    background: #0d1726;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.trip-metric .metric-value {
+    font-size: 23px;
+}
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 24px 10px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1150px) {
+    .grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand-subtitle, .sidebar-footer, .nav-label {
+        display: none;
+    }
+
+    .navigation {
+        display: flex;
+        overflow-x: auto;
+        margin-top: 14px;
+        gap: 5px;
+    }
+
+    .nav-button {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .nav-icon { display: none; }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .grid.two {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-value {
+        font-size: 23px;
+    }
+
+    .panel { padding: 15px; }
+
+    .topbar-right {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Drive<span>Sense</span></div>
+
+    <div class="brand-subtitle">
+        AUTOMOTIVE ENGINEERING<br>
+        TELEMETRY PLATFORM · V1
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav class="navigation">
+        <a class="nav-button" href="/prediction">Predictions</a>
+        <button class="nav-button active" data-page="overview">
+            <span class="nav-icon">◉</span> Overview
+        </button>
+
+        <button class="nav-button" data-page="telemetry">
+            <span class="nav-icon">≋</span> Live Telemetry
+        </button>
+
+        <button class="nav-button" data-page="performance">
+            <span class="nav-icon">▥</span> Performance
+        </button>
+
+        <button class="nav-button" data-page="diagnostics">
+            <span class="nav-icon">△</span> Diagnostics
+        </button>
+
+        <button class="nav-button" data-page="trips">
+            <span class="nav-icon">↗</span> Trip Analytics
+        </button>
+
+       <a class="nav-button" href="/historical">
+    <span class="nav-icon">▤</span> Historical Recordings
+</a>
+        <button class="nav-button" data-page="storage">
+            <span class="nav-icon">▤</span> Data Management
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        DEVELOPMENT BUILD<br>
+        Dashboard v1.2.0<br>
+        Local engineering workspace<br>
+        <a href="/docs" target="_blank" rel="noopener">
+            API Documentation
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h1 id="pageTitle">Vehicle Overview</h1>
+        <div class="subtitle" id="pageSubtitle">
+            Automotive telemetry and diagnostics
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <label for="sourceSelect" class="muted">Source</label>
+
+        <select id="sourceSelect">
+            <option value="Simulation">Simulation</option>
+            <option value="Emulator">ESP32 Emulator</option>
+            <option value="Unknown">Legacy / Unknown</option>
+        </select>
+
+        <div class="status" id="connectionStatus">
+            Connecting...
+        </div>
+    </div>
+</header>
+
+<div class="banner">
+    BENCH DEVELOPMENT MODE — No live vehicle ingestion.
+    All simulated measurements and diagnostic thresholds
+    are experimental.
+</div>
+
+<!-- ====================================
+     OVERVIEW
+===================================== -->
+
+<section id="page-overview" class="page">
+
+    <div class="grid two section">
+        <div class="panel gauge">
+            <div class="gauge-label">VEHICLE SPEED</div>
+            <div id="speedGauge"></div>
+            <div class="gauge-status" id="speedGaugeStatus">--</div>
+        </div>
+
+        <div class="panel gauge">
+            <div class="gauge-label">ENGINE SPEED</div>
+            <div id="rpmGauge"></div>
+            <div class="gauge-status" id="rpmGaugeStatus">--</div>
+        </div>
+    </div>
+
+    <div class="grid four section">
+        <div class="panel">
+            <div class="metric-label">Coolant Temperature</div>
+            <div class="metric-value orange" id="coolant">--</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="coolantBar"
+                     style="background:var(--orange)"></div>
+            </div>
+            <div class="caption" id="coolantStatus">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Adapter Voltage</div>
+            <div class="metric-value green" id="battery">--</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="batteryBar"
+                     style="background:var(--green)"></div>
+            </div>
+            <div class="caption" id="batteryStatus">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Engine Load</div>
+            <div class="metric-value purple" id="load">--</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="loadBar"
+                     style="background:var(--purple)"></div>
+            </div>
+            <div class="caption" id="loadStatus">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Fuel Level</div>
+            <div class="metric-value blue" id="fuel">--</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="fuelBar"></div>
+            </div>
+            <div class="caption" id="fuelStatus">--</div>
+        </div>
+    </div>
+
+    <div class="grid four section">
+        <div class="panel">
+            <div class="metric-label">Engine State</div>
+            <div class="metric-value" id="engineState"
+                 style="font-size:20px">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Driving Mode</div>
+            <div class="metric-value" id="drivingMode"
+                 style="font-size:20px">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Control Module Voltage</div>
+            <div class="metric-value" id="ecuVoltage">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Fuel Consumption Rate</div>
+            <div class="metric-value" id="fuelRate">--</div>
+        </div>
+    </div>
+
+    <div class="grid two section">
+        <div class="panel">
+            <h2>Telemetry Availability</h2>
+            <div class="metric-value green" id="validSensors">
+                -- / 33
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="sensorCoverageBar"
+                     style="background:var(--green)"></div>
+            </div>
+
+            <div class="caption" id="sensorSummary">Waiting for data</div>
+            <div class="caption" id="lastUpdate">Last update: --</div>
+        </div>
+
+        <div class="panel">
+            <h2>Diagnostic Snapshot</h2>
+            <div id="overviewAlerts">
+                <div class="alert">Waiting for telemetry.</div>
+            </div>
+            <button data-open="diagnostics">Open Diagnostics</button>
+        </div>
+    </div>
+
+    <div class="grid two section">
+        <div class="panel">
+            <h2>Speed History</h2>
+            <canvas id="overviewSpeed"></canvas>
+            <div class="caption">Latest 120 samples · MPH</div>
+        </div>
+
+        <div class="panel">
+            <h2>Engine Speed History</h2>
+            <canvas id="overviewRPM"></canvas>
+            <div class="caption">Latest 120 samples · RPM</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ====================================
+     LIVE TELEMETRY
+===================================== -->
+
+<section id="page-telemetry" class="page" hidden>
+
+    <div class="panel section">
+        <div class="panel-header">
+            <h2>Sensor Explorer</h2>
+
+            <div class="controls">
+                <input id="sensorSearch"
+                       placeholder="Search sensors..."
+                       aria-label="Search sensors">
+
+                <select id="sensorFilter"
+                        aria-label="Sensor status filter">
+                    <option value="All">All statuses</option>
+                    <option value="Valid">Valid</option>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Unavailable">Unavailable</option>
+                    <option value="Unsupported">Unsupported</option>
+                    <option value="Stale">Stale</option>
+                    <option value="Invalid">Invalid</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="caption">
+            Sensor status and age describe the captured sample.
+            A stored sample is not a current measurement.
+        </div>
+    </div>
+
+    <div id="sensorGroups"></div>
+
+    <div class="panel section">
+        <h2>OBD-II Readiness</h2>
+        <div id="readinessInfo" class="muted">
+            No readiness information available.
+        </div>
+        <div class="caption" id="readinessMonitors"></div>
+    </div>
+
+</section>
+
+<!-- ====================================
+     PERFORMANCE
+===================================== -->
+
+<section id="page-performance" class="page" hidden>
+
+    <div class="grid four section" id="performanceMetrics"></div>
+
+    <div class="grid two section" id="performanceCharts"></div>
+
+    <div class="panel section">
+        <div class="panel-header">
+            <h2>Sensor Statistics</h2>
+            <span class="muted">Latest 1,000 samples</span>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sensor</th>
+                        <th>Average</th>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                        <th>Numeric Samples</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+                <tbody id="statisticsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="caption">
+            Statistics may include injected faults.
+            They are descriptive, not healthy vehicle baselines.
+        </div>
+    </div>
+
+</section>
+
+<!-- ====================================
+     DIAGNOSTICS
+===================================== -->
+
+<section id="page-diagnostics" class="page" hidden>
+
+    <div class="panel section">
+        <h2>Live Threshold Monitor</h2>
+        <div id="diagnosticAlerts"></div>
+
+        <div class="caption">
+            Experimental browser-side threshold checks.
+            No persistence, baseline learning or confirmed
+            mechanical diagnosis is performed here.
+        </div>
+    </div>
+
+    <div class="grid four section" id="diagnosticMetrics"></div>
+
+    <div class="panel section">
+        <div class="panel-header">
+            <h2>Diagnostic Event History</h2>
+            <button id="refreshEvents">Refresh Events</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Time / Uptime</th>
+                        <th>Fault</th>
+                        <th>Severity</th>
+                        <th>Transition</th>
+                        <th>Measured</th>
+                        <th>Recommendation</th>
+                    </tr>
+                </thead>
+                <tbody id="eventBody"></tbody>
+            </table>
+        </div>
+
+        <div class="caption">
+            Persistent diagnostic history will populate after
+            the diagnostic engine and SD importer are integrated.
+        </div>
+    </div>
+
+</section>
+
+<!-- ====================================
+     TRIP ANALYTICS
+===================================== -->
+
+<section id="page-trips" class="page" hidden>
+
+    <div class="panel section">
+        <div class="panel-header">
+            <h2>Trip Recording</h2>
+            <div class="status" id="tripStatus">Connecting...</div>
+        </div>
+
+        <div class="controls section">
+            <button id="startTripButton"
+                    class="start-button" disabled>
+                ▶ Start Trip
+            </button>
+
+            <button id="endTripButton"
+                    class="end-button" disabled>
+                ■ End Trip
+            </button>
+
+            <a id="exportTrip" class="button" hidden>
+                Standard CSV
+            </a>
+
+            <a id="exportExpandedTrip" class="button" hidden>
+                Expanded CSV
+            </a>
+        </div>
+
+        <div class="subtitle section" id="tripTitle">
+            No trip selected
+        </div>
+
+        <div class="grid four" id="tripMetrics"></div>
+
+        <div style="margin-top:22px">
+            <div class="panel-header">
+                <span class="muted">Distance Coverage</span>
+                <strong id="distanceCoverage">--</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="distanceCoverageBar"
+                     style="background:var(--green)"></div>
+            </div>
+
+            <div class="caption" id="tripRecordedTime">--</div>
+        </div>
+
+        <div class="message" id="tripMessage" aria-live="polite"></div>
+
+        <div class="caption">
+            Distance is estimated from consecutive valid speed
+            samples. Missing intervals are excluded.
+            Harsh driving thresholds are experimental.
+        </div>
+    </div>
+
+    <div class="panel section">
+        <div class="panel-header">
+            <h2>Trip History</h2>
+
+            <div class="controls">
+                <select id="tripHistorySource"
+                        aria-label="Trip history source">
+                    <option value="All">All sources</option>
+                    <option value="Simulation">Simulation</option>
+                    <option value="Emulator">Emulator</option>
+                    <option value="Unknown">Legacy / Unknown</option>
+                </select>
+
+                <button id="refreshTrips">Refresh</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Trip</th>
+                        <th>Source</th>
+                        <th>Start Time</th>
+                        <th>Duration</th>
+                        <th>Distance</th>
+                        <th>Avg Speed</th>
+                        <th>Samples</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tripHistoryBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel section">
+        <h2>Trip Sensor Availability</h2>
+        <div id="tripAvailability" class="grid three"></div>
+    </div>
+
+</section>
+
+<!-- ====================================
+     DATA MANAGEMENT
+===================================== -->
+
+<section id="page-storage" class="page" hidden>
+
+    <div class="grid four section" id="databaseMetrics"></div>
+
+    <div class="panel section">
+        <h2>Telemetry Source Distribution</h2>
+        <div id="sourceDistribution"></div>
+    </div>
+
+    <div class="panel section">
+        <h2>System Capabilities</h2>
+        <div id="systemCapabilities"></div>
+    </div>
+
+    <div class="panel section">
+        <h2>MicroSD Import</h2>
+
+        <details>
+            <summary>Import recordings from the local terminal</summary>
+            <p>Copy telemetry and event CSV files to sd_imports. Preview the import, then save validated files.</p>
+            <code>uv run python import_recordings.py</code><br>
+            <code>uv run python import_recordings.py --commit</code>
+        </details>
+        <a class="button" href="/historical">Browse recordings</a>
+    </div>
+
+    <div class="panel section">
+        <h2>Developer Resources</h2>
+        <div class="controls">
+            <a class="button" href="/docs" target="_blank"
+               rel="noopener">Interactive API</a>
+
+            <a class="button" href="/openapi.json" target="_blank"
+               rel="noopener">OpenAPI Schema</a>
+
+            <button id="refreshStorage">Refresh Database</button>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    DriveSense V1 · Independent Automotive Engineering Project<br>
+    Python · FastAPI · SQLite · JavaScript · ESP32<br>
+    Experimental bench development platform
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+// ========================================
+// APPLICATION STATE
+// ========================================
+
+const $ = id => document.getElementById(id);
+
+const state = {
+    page: "overview",
+    source: "Simulation",
+    sourceRevision: 0,
+    detailed: null,
+    definitions: [],
+    history: [],
+    statistics: null,
+    activeTripId: null,
+    activeTripSource: null,
+    selectedTripId: null,
+    tripConnected: false,
+    tripBusy: false,
+    tripRevision: 0,
+    historyRevision: 0,
+    eventsRevision: 0,
+    storageRevision: 0
+};
+
+const pageInfo = {
+    overview: [
+        "Vehicle Overview",
+        "Automotive telemetry and diagnostics"
+    ],
+    telemetry: [
+        "Live Telemetry",
+        "Expanded sensor measurements and data quality"
+    ],
+    performance: [
+        "Performance Analytics",
+        "Historical measurements and statistical analysis"
+    ],
+    diagnostics: [
+        "Diagnostic Center",
+        "Experimental threshold monitoring and event history"
+    ],
+    trips: [
+        "Trip Analytics",
+        "Journey recording, coverage and driving behavior"
+    ],
+    storage: [
+        "Data Management",
+        "Database statistics and engineering resources"
+    ]
+};
+
+const chartDefinitions = [
+    ["speed_mph", "Vehicle Speed", "MPH", "#38bdf8", 0, 120],
+    ["engine_rpm", "Engine RPM", "RPM", "#a78bfa", 0, 8000],
+    ["coolant_temp_f", "Coolant Temperature", "°F", "#fb923c", 50, 260],
+    ["battery_voltage", "Adapter Voltage", "V", "#34d399", 10, 16],
+    ["engine_load_pct", "Engine Load", "%", "#a78bfa", 0, 100],
+    ["fuel_level_pct", "Fuel Level", "%", "#38bdf8", 0, 100],
+    ["short_term_fuel_trim_pct", "Short-Term Fuel Trim", "%", "#fb923c", -30, 30],
+    ["long_term_fuel_trim_pct", "Long-Term Fuel Trim", "%", "#34d399", -30, 30],
+    ["mass_airflow_gps", "Mass Airflow", "g/s", "#38bdf8", 0, 50],
+    ["fuel_rate_lph", "Fuel Consumption Rate", "L/h", "#a78bfa", 0, 20],
+    ["fuel_rail_gauge_pressure_kpa", "Fuel Rail Gauge Pressure", "kPa", "#fb923c", 0, 10000],
+    ["control_module_voltage", "Control Module Voltage", "V", "#34d399", 10, 16]
+];
+
+
+// ========================================
+// GENERAL UTILITIES
+// ========================================
+
+function element(tag, className = "", text = "") {
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+
+    node.textContent = text;
+
+    return node;
+}
+
+function setText(id, value) {
+    $(id).textContent = value ?? "--";
+}
+
+function formatNumber(value, decimals = 0) {
+    return Number.isFinite(value)
+        ? value.toFixed(decimals)
+        : "--";
+}
+
+function formatCount(value) {
+    return Number.isFinite(value)
+        ? value.toLocaleString()
+        : "--";
+}
+
+function formatMeasurement(value, unit = "", decimals = 1) {
+    if (!Number.isFinite(value)) return "--";
+
+    return formatNumber(value, decimals)
+        + (unit ? " " + unit : "");
+}
+
+function formatDuration(seconds) {
+    if (!Number.isFinite(seconds)) return "--";
+
+    const total = Math.max(0, Math.floor(seconds));
+
+    return [
+        Math.floor(total / 3600),
+        Math.floor(total % 3600 / 60),
+        total % 60
+    ].map(n => String(n).padStart(2, "0")).join(":");
+}
+
+function formatDate(value) {
+    if (!value) return "--";
+
+    const date = new Date(value);
+
+    return Number.isFinite(date.getTime())
+        ? date.toLocaleString()
+        : "--";
+}
+
+function setBar(id, value) {
+    const percentage = Number.isFinite(value)
+        ? Math.max(0, Math.min(100, value))
+        : 0;
+
+    $(id).style.width = percentage + "%";
+}
+
+function sourceURL(path, source = state.source) {
+    const separator = path.includes("?") ? "&" : "?";
+
+    return path + separator
+        + "source=" + encodeURIComponent(source);
+}
+
+async function fetchJSON(url, options = {}) {
+    const response = await fetch(url, {
+        cache: "no-store",
+        ...options
+    });
+
+    if (!response.ok) {
+        let message = `API error ${response.status}`;
+
+        try {
+            const error = await response.json();
+
+            if (typeof error.detail === "string") {
+                message = error.detail;
+            }
+        } catch {}
+
+        throw new Error(message);
+    }
+
+    return response.json();
+}
+
+function emptyTable(body, columns, message) {
+    const row = element("tr");
+    const cell = element("td", "empty", message);
+
+    cell.colSpan = columns;
+    row.appendChild(cell);
+    body.replaceChildren(row);
+}
+
+function addCell(row, value, className = "") {
+    const cell = element("td", className, value ?? "--");
+
+    row.appendChild(cell);
+
+    return cell;
+}
+
+function metricCard(label, value, className = "", panel = true) {
+    const card = element("div", panel ? "panel" : "trip-metric");
+
+    card.append(
+        element("div", "metric-label", label),
+        element("div", "metric-value " + className, value)
+    );
+
+    return card;
+}
+
+
+// ========================================
+// NAVIGATION
+// ========================================
+
+function openPage(page) {
+    if (!pageInfo[page]) return;
+
+    state.page = page;
+
+    document.querySelectorAll(".page").forEach(section => {
+        section.hidden = section.id !== "page-" + page;
+    });
+
+    document.querySelectorAll(".nav-button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    setText("pageTitle", pageInfo[page][0]);
+    setText("pageSubtitle", pageInfo[page][1]);
+
+    if (page === "telemetry") renderSensorExplorer();
+    if (page === "performance") renderPerformance();
+    if (page === "diagnostics") refreshDiagnosticEvents();
+    if (page === "trips") refreshTripHistory();
+    if (page === "storage") refreshDatabase();
+
+    requestAnimationFrame(renderCharts);
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+        openPage(button.dataset.page);
+    });
+});
+
+document.querySelectorAll("[data-open]").forEach(button => {
+    button.addEventListener("click", () => {
+        openPage(button.dataset.open);
+    });
+});
+
+$("sourceSelect").addEventListener("change", () => {
+    state.source = $("sourceSelect").value;
+    state.sourceRevision++;
+
+    state.detailed = null;
+    state.history = [];
+    state.statistics = null;
+
+    setText("connectionStatus", "Loading source...");
+    $("connectionStatus").className = "status";
+
+    renderOverview();
+    renderSensorExplorer();
+    renderPerformance();
+    renderCharts();
+    updateTripButtons();
+
+    if (state.page === "diagnostics") {
+        refreshDiagnosticEvents();
+    }
+});
+
+
+// ========================================
+// SENSOR UTILITIES
+// ========================================
+
+function getSensor(field) {
+    return state.detailed?.sensors?.[field] || {
+        value: null,
+        status: "Unknown",
+        age_ms: null
+    };
+}
+
+function sensorValue(field) {
+    const sensor = getSensor(field);
+
+    const acceptable = sensor.status === "Valid"
+        || (
+            state.source === "Unknown"
+            && sensor.status === "Unknown"
+        );
+
+    return acceptable && Number.isFinite(sensor.value)
+        ? sensor.value
+        : null;
+}
+
+function sensorStatusText(field) {
+    const sensor = getSensor(field);
+
+    if (!state.detailed) return "No data";
+
+    if (
+        state.source === "Unknown"
+        && sensor.status === "Unknown"
+        && Number.isFinite(sensor.value)
+    ) {
+        return "Legacy value · validity unknown";
+    }
+
+    const stored = state.detailed.connection_status !== "Receiving";
+
+    return sensor.status + (stored ? " · stored sample" : "");
+}
+
+function isFresh() {
+    return state.detailed?.connection_status === "Receiving";
+}
+
+function statusClass(status) {
+    if (status === "Valid") return "sensor-valid";
+    if (status === "Stale") return "sensor-stale";
+    if (status === "Invalid") return "sensor-invalid";
+
+    return "muted";
+}
+
+
+// ========================================
+// GAUGES
+// ========================================
+
+function createGauge(id, maximum, step, unit, color) {
+    let ticks = "";
+
+    for (let value = 0; value <= maximum; value += step) {
+        const angle = (-135 + value / maximum * 270)
+            * Math.PI / 180;
+
+        const x1 = 150 + 112 * Math.sin(angle);
+        const y1 = 145 - 112 * Math.cos(angle);
+        const x2 = 150 + 123 * Math.sin(angle);
+        const y2 = 145 - 123 * Math.cos(angle);
+
+        const tx = 150 + 93 * Math.sin(angle);
+        const ty = 145 - 93 * Math.cos(angle);
+
+        const label = maximum === 8000
+            ? value / 1000
+            : value;
+
+        ticks += `
+            <line x1="${x1}" y1="${y1}"
+                  x2="${x2}" y2="${y2}"
+                  stroke="#94a3b8" stroke-width="2"/>
+            <text x="${tx}" y="${ty}"
+                  fill="#94a3b8" font-size="11"
+                  text-anchor="middle"
+                  dominant-baseline="middle">${label}</text>
+        `;
+    }
+
+    $(id).innerHTML = `
+        <svg viewBox="0 0 300 265">
+            <path d="M58 237 A130 130 0 1 1 242 237"
+                  fill="none" stroke="#26364b"
+                  stroke-width="9" stroke-linecap="round"/>
+
+            <path id="${id}Arc"
+                  d="M58 237 A130 130 0 1 1 242 237"
+                  fill="none" stroke="${color}"
+                  stroke-width="9" stroke-linecap="round"
+                  pathLength="100" stroke-dasharray="0 100"/>
+
+            ${ticks}
+
+            <g id="${id}Needle"
+               transform="rotate(-135 150 145)"
+               visibility="hidden">
+                <path d="M146 155 L150 37 L154 155 Z"
+                      fill="${color}"/>
+            </g>
+
+            <circle cx="150" cy="145" r="8" fill="${color}"/>
+
+            <text id="${id}Value" x="150" y="210"
+                  text-anchor="middle" fill="#f1f5f9"
+                  font-size="38" font-weight="bold">--</text>
+
+            <text x="150" y="232" text-anchor="middle"
+                  fill="#94a3b8" font-size="12">${unit}</text>
+        </svg>
+    `;
+}
+
+function updateGauge(id, value, maximum) {
+    const valid = Number.isFinite(value) && value >= 0;
+
+    const fraction = valid
+        ? Math.max(0, Math.min(1, value / maximum))
+        : 0;
+
+    $(id + "Needle").setAttribute(
+        "visibility",
+        valid ? "visible" : "hidden"
+    );
+
+    $(id + "Needle").setAttribute(
+        "transform",
+        `rotate(${-135 + fraction * 270} 150 145)`
+    );
+
+    $(id + "Arc").setAttribute(
+        "stroke-dasharray",
+        `${fraction * 100} 100`
+    );
+
+    setText(
+        id + "Value",
+        valid ? Math.round(value).toLocaleString() : "--"
+    );
+}
+
+createGauge("speedGauge", 120, 20, "MPH", "#38bdf8");
+createGauge("rpmGauge", 8000, 1000, "RPM", "#a78bfa");
+
+
+// ========================================
+// OVERVIEW
+// ========================================
+
+function renderOverview() {
+    const data = state.detailed;
+
+    const speed = sensorValue("speed_mph");
+    const rpm = sensorValue("engine_rpm");
+    const coolant = sensorValue("coolant_temp_f");
+    const battery = sensorValue("adapter_voltage");
+    const load = sensorValue("engine_load_pct");
+    const fuel = sensorValue("fuel_level_pct");
+
+    updateGauge("speedGauge", speed, 120);
+    updateGauge("rpmGauge", rpm, 8000);
+
+    setText("speedGaugeStatus", sensorStatusText("speed_mph"));
+    setText("rpmGaugeStatus", sensorStatusText("engine_rpm"));
+
+    setText("coolant", formatMeasurement(coolant, "°F"));
+    setText("battery", formatMeasurement(battery, "V", 2));
+    setText("load", formatMeasurement(load, "%"));
+    setText("fuel", formatMeasurement(fuel, "%"));
+
+    setText("coolantStatus", sensorStatusText("coolant_temp_f"));
+    setText("batteryStatus", sensorStatusText("adapter_voltage"));
+    setText("loadStatus", sensorStatusText("engine_load_pct"));
+    setText("fuelStatus", sensorStatusText("fuel_level_pct"));
+
+    setBar("coolantBar", Number.isFinite(coolant) ? coolant / 260 * 100 : null);
+    setBar("batteryBar", Number.isFinite(battery) ? battery / 16 * 100 : null);
+    setBar("loadBar", load);
+    setBar("fuelBar", fuel);
+
+    setText("engineState", data?.engine_state || "--");
+    setText("drivingMode", data?.driving_mode || "--");
+
+    setText(
+        "ecuVoltage",
+        formatMeasurement(
+            sensorValue("control_module_voltage"), "V", 2
+        )
+    );
+
+    setText(
+        "fuelRate",
+        formatMeasurement(
+            sensorValue("fuel_rate_lph"), "L/h", 2
+        )
+    );
+
+    const counts = data?.sensor_status_counts || {};
+    const valid = counts.Valid || 0;
+    const total = data?.supported_sensor_fields || 33;
+
+    setText("validSensors", data ? `${valid} / ${total}` : `-- / ${total}`);
+    setBar("sensorCoverageBar", data ? valid / total * 100 : 0);
+
+    setText(
+        "sensorSummary",
+        data
+            ? Object.entries(counts)
+                .filter(([, count]) => count > 0)
+                .map(([name, count]) => `${name}: ${count}`)
+                .join(" · ")
+            : "Waiting for data"
+    );
+
+    setText(
+        "lastUpdate",
+        data
+            ? `Last update: ${formatDate(data.timestamp)} · `
+                + `${formatNumber(data.sample_age_seconds, 1)}s old`
+            : "Last update: --"
+    );
+
+    renderDiagnosticMonitor();
+}
+
+
+// ========================================
+// SENSOR EXPLORER
+// ========================================
+
+function renderSensorExplorer() {
+    const root = $("sensorGroups");
+
+    root.replaceChildren();
+
+    const search = $("sensorSearch").value.toLowerCase();
+    const filter = $("sensorFilter").value;
+
+    const definitions = state.definitions;
+
+    if (!definitions.length) {
+        root.appendChild(
+            element("div", "panel muted", "Loading sensor definitions...")
+        );
+        return;
+    }
+
+    const groups = new Map();
+
+    for (const definition of definitions) {
+        const sensor = getSensor(definition.field);
+
+        const searchable = (
+            definition.label + " "
+            + definition.field + " "
+            + definition.category
+        ).toLowerCase();
+
+        if (!searchable.includes(search)) continue;
+
+        if (filter !== "All" && sensor.status !== filter) {
+            continue;
+        }
+
+        if (!groups.has(definition.category)) {
+            groups.set(definition.category, []);
+        }
+
+        groups.get(definition.category).push(definition);
+    }
+
+    for (const [category, sensors] of groups) {
+        const panel = element("div", "panel sensor-group");
+        const grid = element("div", "grid three");
+
+        panel.appendChild(element("h2", "", category));
+
+        for (const definition of sensors) {
+            const sensor = getSensor(definition.field);
+            const card = element("div", "sensor-card");
+
+            let displayValue = formatMeasurement(
+                sensorValue(definition.field),
+                definition.unit === "F" ? "°F" : definition.unit,
+                2
+            );
+
+            if (
+                definition.field === "malfunction_indicator"
+                && Number.isFinite(sensorValue(definition.field))
+            ) {
+                displayValue = sensor.value ? "ON" : "OFF";
+            }
+
+            const metadata = element("div", "sensor-meta");
+
+            metadata.append(
+                element(
+                    "span",
+                    statusClass(sensor.status),
+                    sensor.status
+                ),
+                element(
+                    "span",
+                    "",
+                    Number.isFinite(sensor.age_ms)
+                        ? `${sensor.age_ms} ms at capture`
+                        : "Age unknown"
+                )
+            );
+
+            card.append(
+                element("div", "metric-label", definition.label),
+                element("div", "metric-value", displayValue),
+                metadata
+            );
+
+            grid.appendChild(card);
+        }
+
+        panel.appendChild(grid);
+        root.appendChild(panel);
+    }
+
+    if (!groups.size) {
+        root.appendChild(
+            element("div", "panel muted", "No matching sensors.")
+        );
+    }
+
+    const readiness = state.detailed?.readiness;
+    const monitors = Object.entries(readiness?.monitors || {});
+    setText("readinessMonitors", monitors.length
+        ? monitors.map(([name, status]) => name + ": " + status).join(" | ")
+        : "No supported monitors reported.");
+
+    setText(
+        "readinessInfo",
+        readiness?.valid && Number.isFinite(readiness.bits)
+            ? "Raw readiness bits: 0x"
+                + readiness.bits.toString(16).toUpperCase()
+                + " · Capture age: "
+                + (readiness.age_ms ?? "Unknown") + " ms"
+            : "No valid readiness information available."
+    );
+}
+
+$("sensorSearch").addEventListener("input", renderSensorExplorer);
+$("sensorFilter").addEventListener("change", renderSensorExplorer);
+
+
+// ========================================
+// CHART ENGINE
+// ========================================
+
+function drawChart(id, readings, field, color, baseMin, baseMax) {
+    const canvas = $(id);
+
+    if (!canvas) return;
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    if (width < 100 || height < 80) return;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.scale(ratio, ratio);
+
+    const values = readings
+        .map(r => r[field])
+        .filter(Number.isFinite);
+
+    let min = Math.min(baseMin, ...values);
+    let max = Math.max(baseMax, ...values);
+
+    if (min === max) max = min + 1;
+
+    const left = 54;
+    const right = 12;
+    const top = 15;
+    const bottom = 28;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = "11px Segoe UI, Arial";
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + i * plotHeight / 4;
+        const value = max - i * (max - min) / 4;
+
+        ctx.strokeStyle = "#26364b";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText(
+            Number(value.toFixed(1)).toString(),
+            2, y + 4
+        );
+    }
+
+    if (!values.length) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.textAlign = "center";
+        ctx.fillText("No numeric readings", width / 2, height / 2);
+        return;
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, top, plotWidth, plotHeight);
+    ctx.clip();
+
+    ctx.beginPath();
+
+    let started = false;
+    let previousTime = null;
+
+    const points = [];
+
+    readings.forEach((reading, index) => {
+        const value = reading[field];
+        const time = new Date(reading.timestamp).getTime();
+
+        if (!Number.isFinite(value)) {
+            started = false;
+            previousTime = null;
+            return;
+        }
+
+        const gap = previousTime !== null
+            ? time - previousTime
+            : null;
+
+        if (
+            gap !== null
+            && (!Number.isFinite(gap) || gap <= 0 || gap > 5000)
+        ) {
+            started = false;
+        }
+
+        const x = left
+            + index / Math.max(1, readings.length - 1)
+            * plotWidth;
+
+        const y = top
+            + (1 - (value - min) / (max - min))
+            * plotHeight;
+
+        if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+        } else {
+            ctx.lineTo(x, y);
+        }
+
+        points.push([x, y]);
+
+        previousTime = time;
+    });
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    ctx.fillStyle = color;
+
+    for (const [x, y] of points) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.textAlign = "left";
+    ctx.fillText("Oldest sample", left, height - 6);
+
+    ctx.textAlign = "right";
+    ctx.fillText("Latest sample", width - right, height - 6);
+}
+
+function initializePerformanceCharts() {
+    const root = $("performanceCharts");
+
+    chartDefinitions.forEach((definition, index) => {
+        const [, label, unit] = definition;
+
+        const panel = element("div", "panel");
+        const canvas = element("canvas");
+
+        canvas.id = "performanceChart" + index;
+
+        panel.append(
+            element("h2", "", label),
+            canvas,
+            element(
+                "div",
+                "caption",
+                `Latest 120 samples · ${unit}`
+            )
+        );
+
+        root.appendChild(panel);
+    });
+}
+
+function renderCharts() {
+    const readings = state.history;
+
+    if (state.page === "overview") {
+        drawChart(
+            "overviewSpeed", readings,
+            "speed_mph", "#38bdf8", 0, 120
+        );
+
+        drawChart(
+            "overviewRPM", readings,
+            "engine_rpm", "#a78bfa", 0, 8000
+        );
+    }
+
+    if (state.page === "performance") {
+        chartDefinitions.forEach((definition, index) => {
+            const [field, , , color, min, max] = definition;
+
+            drawChart(
+                "performanceChart" + index,
+                readings, field, color, min, max
+            );
+        });
+    }
+}
+
+initializePerformanceCharts();
+
+window.addEventListener("resize", renderCharts);
+
+
+// ========================================
+// PERFORMANCE STATISTICS
+// ========================================
+
+function renderPerformance() {
+    const stats = state.statistics || {};
+
+    $("performanceMetrics").replaceChildren(
+        metricCard("Average Speed",
+            formatMeasurement(stats.average_speed_mph, "MPH")),
+        metricCard("Maximum Speed",
+            formatMeasurement(stats.maximum_speed_mph, "MPH")),
+        metricCard("Maximum RPM",
+            formatCount(stats.maximum_rpm)),
+        metricCard("Peak Coolant",
+            formatMeasurement(stats.maximum_coolant_temp_f, "°F")),
+        metricCard("Average RPM",
+            formatNumber(stats.average_rpm)),
+        metricCard("Average Voltage",
+            formatMeasurement(stats.average_battery_voltage, "V", 2)),
+        metricCard("Average Engine Load",
+            formatMeasurement(stats.average_engine_load_pct, "%")),
+        metricCard("Recorded Samples",
+            formatCount(stats.total_readings))
+    );
+
+    const body = $("statisticsBody");
+
+    body.replaceChildren();
+
+    const statistics = stats.sensor_statistics || {};
+
+    for (const definition of state.definitions) {
+        const sensor = statistics[definition.field];
+
+        if (!sensor) continue;
+
+        const total = sensor.valid_samples + sensor.missing_samples;
+
+        const availability = total
+            ? sensor.valid_samples / total * 100
+            : 0;
+
+        const row = element("tr");
+
+        addCell(row, definition.label);
+        addCell(row, formatNumber(sensor.average, 2));
+        addCell(row, formatNumber(sensor.minimum, 2));
+        addCell(row, formatNumber(sensor.maximum, 2));
+        addCell(row, `${sensor.valid_samples} / ${total}`);
+        addCell(row, formatMeasurement(availability, "%"));
+
+        body.appendChild(row);
+    }
+
+    if (!body.children.length) {
+        emptyTable(body, 6, "No statistics available.");
+    }
+}
+
+
+// ========================================
+// EXPERIMENTAL DIAGNOSTIC MONITOR
+// ========================================
+
+function evaluateThresholds() {
+    if (!state.detailed || !isFresh()) {
+        return [{
+            severity: "",
+            title: "Monitoring paused",
+            description: "No fresh telemetry is available."
+        }];
+    }
+
+    if (state.source === "Unknown") {
+        return [{
+            severity: "",
+            title: "Legacy source",
+            description: "Sensor validity cannot be established."
+        }];
+    }
+
+    const alerts = [];
+
+    function add(severity, title, description) {
+        alerts.push({ severity, title, description });
+    }
+
+    const coolant = sensorValue("coolant_temp_f");
+    const rpm = sensorValue("engine_rpm");
+    const load = sensorValue("engine_load_pct");
+    const ecuVoltage = sensorValue("control_module_voltage");
+    const adapterVoltage = sensorValue("adapter_voltage");
+
+    const voltage = ecuVoltage ?? adapterVoltage;
+
+    const running = [
+        "WarmingUp", "Idling", "Running"
+    ].includes(state.detailed.engine_state);
+
+    if (Number.isFinite(coolant)) {
+        if (coolant >= 250) {
+            add("critical", "High coolant temperature",
+                `${coolant.toFixed(1)} °F — critical test threshold.`);
+        } else if (coolant >= 230) {
+            add("warning", "Elevated coolant temperature",
+                `${coolant.toFixed(1)} °F — warning test threshold.`);
+        }
+    }
+
+    if (running && Number.isFinite(voltage)) {
+        if (voltage >= 16) {
+            add("critical", "High charging voltage",
+                `${voltage.toFixed(2)} V.`);
+        } else if (voltage > 15.2) {
+            add("warning", "Elevated charging voltage",
+                `${voltage.toFixed(2)} V.`);
+        } else if (voltage < 12) {
+            add("warning", "Low charging voltage",
+                `${voltage.toFixed(2)} V.`);
+        }
+    }
+
+    if (running && Number.isFinite(rpm) && rpm >= 6000) {
+        add("advisory", "Elevated engine RPM",
+            `${rpm.toFixed(0)} RPM — operating condition.`);
+    }
+
+    if (running && Number.isFinite(load) && load >= 95) {
+        add("advisory", "High engine load",
+            `${load.toFixed(1)}% — operating condition.`);
+    }
+
+    const fuelStatus = sensorValue("fuel_system_status");
+    const shortTrim = sensorValue("short_term_fuel_trim_pct");
+    const longTrim = sensorValue("long_term_fuel_trim_pct");
+
+    const closedLoop = Number.isFinite(fuelStatus)
+        && ((fuelStatus >> 8) & 255) === 2;
+
+    if (
+        running && closedLoop
+        && Number.isFinite(shortTrim)
+        && Number.isFinite(longTrim)
+    ) {
+        const combined = shortTrim + longTrim;
+
+        if (combined >= 20) {
+            add("warning", "Positive fuel trim deviation",
+                `Combined trim: ${combined.toFixed(1)}%.`);
+        } else if (combined <= -20) {
+            add("warning", "Negative fuel trim deviation",
+                `Combined trim: ${combined.toFixed(1)}%.`);
+        }
+    }
+
+    if (sensorValue("malfunction_indicator") === 1) {
+        add("warning", "Malfunction indicator active",
+            "Simulated MIL is active.");
+    }
+
+    const counts = state.detailed.sensor_status_counts || {};
+
+    const unavailable = (counts.Unavailable || 0)
+        + (counts.Stale || 0)
+        + (counts.Invalid || 0);
+
+    if (unavailable > 0) {
+        add("advisory", "Incomplete sensor data",
+            `${unavailable} unavailable, stale or invalid measurements.`);
+    }
+
+    if (!alerts.length) {
+        add("normal", "No threshold alerts detected",
+            "This does not establish that a vehicle is fault-free.");
+    }
+
+    const priority = {
+        critical: 4,
+        warning: 3,
+        advisory: 2,
+        normal: 1,
+        "": 0
+    };
+
+    return alerts.sort(
+        (a, b) => priority[b.severity] - priority[a.severity]
+    );
+}
+
+function renderDiagnosticMonitor() {
+    const alerts = evaluateThresholds();
+
+    function render(container, entries) {
+        container.replaceChildren();
+
+        for (const alert of entries) {
+            const box = element("div", "alert " + alert.severity);
+
+            box.append(
+                element("strong", "", alert.title),
+                element("div", "", alert.description)
+            );
+
+            container.appendChild(box);
+        }
+    }
+
+    render($("overviewAlerts"), alerts.slice(0, 2));
+    render($("diagnosticAlerts"), alerts);
+}
+
+
+// ========================================
+// DIAGNOSTIC EVENT HISTORY
+// ========================================
+
+async function refreshDiagnosticEvents() {
+    const revision = ++state.eventsRevision;
+    const source = state.source;
+
+    $("diagnosticMetrics").replaceChildren();
+
+    emptyTable($("eventBody"), 7, "Loading diagnostic events...");
+
+    try {
+        const [events, summary] = await Promise.all([
+            fetchJSON(sourceURL("/api/diagnostics/events?limit=100", source)),
+            fetchJSON(sourceURL("/api/diagnostics/summary", source))
+        ]);
+
+        if (
+            revision !== state.eventsRevision
+            || source !== state.source
+        ) return;
+
+        const counts = summary.severity_counts || {};
+
+        $("diagnosticMetrics").replaceChildren(
+            metricCard("Events Analyzed", formatCount(summary.events_analyzed)),
+            metricCard("Advisory Events", formatCount(counts.Advisory), "blue"),
+            metricCard("Warning Events", formatCount(counts.Warning), "orange"),
+            metricCard("Critical Events", formatCount(counts.Critical), "red")
+        );
+
+        const body = $("eventBody");
+
+        body.replaceChildren();
+
+        for (const event of events) {
+            const row = element("tr");
+
+            addCell(row, event.event_id ?? event.id);
+            addCell(
+                row,
+                event.timestamp
+                    ? formatDate(event.timestamp)
+                    : Number.isFinite(event.event_uptime_ms)
+                        ? `${event.event_uptime_ms} ms uptime`
+                        : "--"
+            );
+
+            addCell(row, event.title || event.fault_code);
+
+            addCell(
+                row,
+                event.severity,
+                event.severity === "Critical" ? "red"
+                    : event.severity === "Warning" ? "orange"
+                    : "muted"
+            );
+
+            addCell(row, event.event_type);
+            addCell(row, formatNumber(event.measured_value, 2));
+            addCell(row, event.recommendation || "--");
+
+            body.appendChild(row);
+        }
+
+        if (!events.length) {
+            emptyTable(body, 7, "No stored diagnostic events for this source.");
+        }
+
+    } catch (error) {
+        if (revision !== state.eventsRevision) return;
+
+        emptyTable($("eventBody"), 7, error.message);
+    }
+}
+
+$("refreshEvents").addEventListener("click", refreshDiagnosticEvents);
+
+
+// ========================================
+// TRIP CONTROLS
+// ========================================
+
+function updateTripButtons() {
+    const canStart = state.source === "Simulation";
+
+    $("startTripButton").disabled =
+        state.tripBusy
+        || !state.tripConnected
+        || state.activeTripId !== null
+        || !canStart
+        || !isFresh();
+
+    $("endTripButton").disabled =
+        state.tripBusy
+        || !state.tripConnected
+        || state.activeTripId === null;
+}
+
+function setTripMessage(message, type = "") {
+    setText("tripMessage", message);
+    $("tripMessage").className = "message " + type;
+}
+
+function renderTripStatistics(stats) {
+    if (!stats) return;
+
+    state.selectedTripId = stats.trip_id;
+
+    setText(
+        "tripTitle",
+        `Trip #${String(stats.trip_id).padStart(3, "0")} · `
+        + `${stats.source || "Unknown"} · `
+        + `${formatDate(stats.start_time)} · ${stats.status}`
+    );
+
+    const metrics = [
+        ["Distance", formatMeasurement(stats.distance_miles, "mi", 4), "blue"],
+        ["Duration", formatDuration(stats.duration_seconds)],
+        ["Average Speed", formatMeasurement(stats.average_speed_mph, "MPH")],
+        ["Maximum Speed", formatMeasurement(stats.maximum_speed_mph, "MPH")],
+        ["Idle Time", formatDuration(stats.idle_seconds)],
+        ["Moving Time", formatDuration(stats.moving_seconds)],
+        ["Engine Off", formatDuration(stats.engine_off_seconds)],
+        ["Engine Running", formatDuration(stats.engine_running_seconds)],
+        ["Harsh Acceleration", formatCount(stats.harsh_acceleration_events)],
+        ["Harsh Braking", formatCount(stats.harsh_braking_events)],
+        ["Maximum RPM", formatCount(stats.maximum_rpm)],
+        ["Peak Coolant", formatMeasurement(stats.maximum_coolant_temp_f, "°F")],
+        ["Average Engine Load", formatMeasurement(stats.average_engine_load_pct, "%")],
+        ["Average Voltage", formatMeasurement(stats.average_battery_voltage, "V", 2)],
+        ["Telemetry Gaps", formatCount(stats.telemetry_gap_count)],
+        ["Total Samples", formatCount(stats.total_samples)]
+    ];
+
+    $("tripMetrics").replaceChildren(
+        ...metrics.map(([label, value, color]) =>
+            metricCard(label, value, color || "", false)
+        )
+    );
+
+    const coverage = stats.distance_coverage_pct
+        ?? (
+            stats.duration_seconds > 0
+                ? Math.min(
+                    100,
+                    stats.recorded_seconds
+                    / stats.duration_seconds * 100
+                )
+                : 0
+        );
+
+    setText("distanceCoverage", formatMeasurement(coverage, "%"));
+    setBar("distanceCoverageBar", coverage);
+
+    setText(
+        "tripRecordedTime",
+        `${formatNumber(stats.recorded_seconds, 1)} seconds `
+        + `integrated of ${formatNumber(stats.duration_seconds, 1)} elapsed. `
+        + `Telemetry coverage: `
+        + formatMeasurement(stats.telemetry_coverage_pct, "%")
+    );
+
+    $("exportTrip").href = `/api/trips/${stats.trip_id}/export`;
+    $("exportExpandedTrip").href =
+        `/api/trips/${stats.trip_id}/export?expanded=true`;
+
+    $("exportTrip").hidden = false;
+    $("exportExpandedTrip").hidden = false;
+
+    const availability = $("tripAvailability");
+
+    availability.replaceChildren();
+
+    for (const definition of state.definitions) {
+        const sensor = stats.sensor_availability?.[definition.field];
+
+        if (!sensor) continue;
+
+        const card = element("div", "sensor-card");
+
+        card.append(
+            element("div", "metric-label", definition.label),
+            element(
+                "div",
+                "metric-value",
+                formatMeasurement(sensor.availability_pct, "%")
+            ),
+            element(
+                "div",
+                "caption",
+                `${sensor.valid_samples} numeric samples`
+            )
+        );
+
+        availability.appendChild(card);
+    }
+
+    document.querySelectorAll("#tripHistoryBody tr[data-trip-id]")
+        .forEach(row => {
+            row.classList.toggle(
+                "selected",
+                Number(row.dataset.tripId) === state.selectedTripId
+            );
+        });
+}
+
+async function startTrip() {
+    if ($("startTripButton").disabled) return;
+
+    state.tripBusy = true;
+    state.tripRevision++;
+
+    updateTripButtons();
+
+    try {
+        const result = await fetchJSON(
+            sourceURL("/api/trips/start"),
+            { method: "POST" }
+        );
+
+        state.activeTripId = result.trip_id;
+        state.activeTripSource = result.trip.source;
+        state.selectedTripId = result.trip_id;
+
+        setText("tripStatus", "Recording · " + state.activeTripSource);
+        $("tripStatus").className = "status live";
+
+        setTripMessage(result.message, "green");
+
+        const stats = await fetchJSON(
+            `/api/trips/${result.trip_id}`
+        );
+
+        renderTripStatistics(stats);
+
+    } catch (error) {
+        setTripMessage(error.message, "red");
+
+    } finally {
+        state.tripBusy = false;
+        updateTripButtons();
+        refreshTripHistory();
+    }
+}
+
+async function endTrip() {
+    if ($("endTripButton").disabled) return;
+
+    state.tripBusy = true;
+    state.tripRevision++;
+
+    updateTripButtons();
+
+    try {
+        const result = await fetchJSON(
+            "/api/trips/end",
+            { method: "POST" }
+        );
+
+        state.activeTripId = null;
+        state.activeTripSource = null;
+
+        setText("tripStatus", "No active trip");
+        $("tripStatus").className = "status";
+
+        renderTripStatistics(result.statistics);
+        setTripMessage(result.message, "green");
+
+    } catch (error) {
+        setTripMessage(error.message, "red");
+
+    } finally {
+        state.tripBusy = false;
+        updateTripButtons();
+        refreshTripHistory();
+    }
+}
+
+async function updateActiveTrip() {
+    const revision = state.tripRevision;
+
+    try {
+        if (state.tripBusy) return;
+
+        const result = await fetchJSON("/api/trips/active");
+
+        if (
+            revision !== state.tripRevision
+            || state.tripBusy
+        ) return;
+
+        state.tripConnected = true;
+
+        if (result.active) {
+            state.activeTripId = result.trip.id;
+            state.activeTripSource = result.trip.source;
+
+            setText(
+                "tripStatus",
+                "Recording · " + state.activeTripSource
+            );
+
+            $("tripStatus").className = "status live";
+
+            renderTripStatistics(result.statistics);
+
+        } else {
+            state.activeTripId = null;
+            state.activeTripSource = null;
+
+            setText("tripStatus", "No active trip");
+            $("tripStatus").className = "status";
+        }
+
+    } catch (error) {
+        if (revision !== state.tripRevision) return;
+
+        state.tripConnected = false;
+
+        setText("tripStatus", "Trip API unavailable");
+        $("tripStatus").className = "status offline";
+
+    } finally {
+        updateTripButtons();
+        setTimeout(updateActiveTrip, 1500);
+    }
+}
+
+$("startTripButton").addEventListener("click", startTrip);
+$("endTripButton").addEventListener("click", endTrip);
+
+
+// ========================================
+// TRIP HISTORY
+// ========================================
+
+async function viewTrip(tripId) {
+    if (state.tripBusy) return;
+
+    if (state.activeTripId !== null) {
+        setTripMessage(
+            "End the active trip before viewing another trip.",
+            "orange"
+        );
+        return;
+    }
+
+    const revision = ++state.tripRevision;
+
+    try {
+        const stats = await fetchJSON(`/api/trips/${tripId}`);
+
+        if (
+            revision !== state.tripRevision
+            || state.activeTripId !== null
+        ) return;
+
+        renderTripStatistics(stats);
+        setTripMessage(`Viewing trip #${tripId}`);
+
+    } catch (error) {
+        setTripMessage(error.message, "red");
+    }
+}
+
+async function refreshTripHistory() {
+    const revision = ++state.historyRevision;
+    const filter = $("tripHistorySource").value;
+
+    try {
+        const url = filter === "All"
+            ? "/api/trips"
+            : sourceURL("/api/trips", filter);
+
+        const trips = await fetchJSON(url);
+
+        const reports = await Promise.all(
+            trips.filter(trip => trip.status === "completed")
+                .map(async trip => {
+                    try {
+                        return await fetchJSON(`/api/trips/${trip.id}`);
+                    } catch {
+                        return null;
+                    }
+                })
+        );
+
+        if (revision !== state.historyRevision) return;
+
+        const statsById = new Map(
+            reports.filter(Boolean).map(report => [
+                report.trip_id, report
+            ])
+        );
+
+        const body = $("tripHistoryBody");
+
+        body.replaceChildren();
+
+        for (const trip of trips) {
+            const stats = statsById.get(trip.id);
+            const row = element("tr");
+
+            row.dataset.tripId = trip.id;
+
+            if (trip.id === state.selectedTripId) {
+                row.classList.add("selected");
+            }
+
+            addCell(row, "#" + String(trip.id).padStart(3, "0"));
+            addCell(row, trip.source || "Unknown");
+            addCell(row, formatDate(trip.start_time));
+            addCell(row, formatDuration(stats?.duration_seconds));
+            addCell(row, formatMeasurement(stats?.distance_miles, "mi", 4));
+            addCell(row, formatMeasurement(stats?.average_speed_mph, "MPH"));
+            addCell(row, formatCount(stats?.total_samples));
+
+            addCell(
+                row,
+                trip.status,
+                trip.status === "completed" ? "green" : "blue"
+            );
+
+            const actions = element("td");
+
+            if (trip.status === "completed") {
+                const view = element("button", "", "View");
+
+                view.addEventListener("click", () => viewTrip(trip.id));
+
+                const download = element("a", "button", "CSV");
+
+                download.href = `/api/trips/${trip.id}/export`;
+                download.style.marginLeft = "8px";
+
+                actions.append(view, download);
+
+            } else {
+                actions.textContent = "Recording";
+            }
+
+            row.appendChild(actions);
+            body.appendChild(row);
+        }
+
+        if (!trips.length) {
+            emptyTable(body, 9, "No trips recorded for this filter.");
+        }
+
+        if (
+            state.selectedTripId === null
+            && state.activeTripId === null
+            && !state.tripBusy
+        ) {
+            const firstReport = reports.find(Boolean);
+
+            if (firstReport) renderTripStatistics(firstReport);
+        }
+
+    } catch (error) {
+        if (revision !== state.historyRevision) return;
+
+        emptyTable($("tripHistoryBody"), 9, error.message);
+    }
+}
+
+$("refreshTrips").addEventListener("click", refreshTripHistory);
+$("tripHistorySource").addEventListener("change", refreshTripHistory);
+
+
+// ========================================
+// DATA MANAGEMENT
+// ========================================
+
+async function refreshDatabase() {
+    const revision = ++state.storageRevision;
+
+    try {
+        const [database, system] = await Promise.all([
+            fetchJSON("/api/database/status"),
+            fetchJSON("/api/status")
+        ]);
+
+        if (revision !== state.storageRevision) return;
+
+        const metrics = $("databaseMetrics");
+
+        metrics.replaceChildren();
+
+        for (const [key, value] of Object.entries(database)) {
+            if (!Number.isFinite(value)) continue;
+
+            const label = key
+                .replaceAll("_", " ")
+                .replace(/\b\w/g, c => c.toUpperCase());
+
+            metrics.appendChild(
+                metricCard(label, formatCount(value))
+            );
+        }
+
+        const distribution = $("sourceDistribution");
+
+        distribution.replaceChildren();
+
+        const sources = database.source_counts || {};
+
+        const total = Object.values(sources)
+            .filter(Number.isFinite)
+            .reduce((sum, count) => sum + count, 0);
+
+        for (const [source, count] of Object.entries(sources)) {
+            const row = element("div", "section");
+            const header = element("div", "panel-header");
+
+            header.append(
+                element("span", "", source),
+                element("strong", "", formatCount(count))
+            );
+
+            const track = element("div", "progress-track");
+            const fill = element("div", "progress-fill");
+
+            fill.style.width = (
+                total > 0 ? count / total * 100 : 0
+            ) + "%";
+
+            track.appendChild(fill);
+            row.append(header, track);
+            distribution.appendChild(row);
+        }
+
+        if (!distribution.children.length) {
+            distribution.appendChild(
+                element("div", "muted", "No source distribution available.")
+            );
+        }
+
+        const capabilities = $("systemCapabilities");
+
+        capabilities.replaceChildren();
+
+        const items = [
+            ["API Version", system.version],
+            ["Sensor Metadata", system.sensor_metadata_supported],
+            ["Diagnostic History", system.diagnostic_history_supported],
+            ["Diagnostic Engine", system.diagnostic_engine_integrated],
+            ["MicroSD Import", system.sd_import_supported],
+            ["Vehicle Ingestion", system.vehicle_ingestion_enabled]
+        ];
+
+        for (const [label, value] of items) {
+            const row = element("div", "panel-header");
+
+            row.append(
+                element("span", "muted", label),
+                element(
+                    "strong",
+                    value === true ? "green" : "",
+                    typeof value === "boolean"
+                        ? value ? "Enabled" : "Not enabled"
+                        : value ?? "--"
+                )
+            );
+
+            capabilities.appendChild(row);
+        }
+
+    } catch (error) {
+        if (revision !== state.storageRevision) return;
+
+        $("databaseMetrics").replaceChildren(
+            element("div", "panel red", error.message)
+        );
+    }
+}
+
+$("refreshStorage").addEventListener("click", refreshDatabase);
+
+
+// ========================================
+// TELEMETRY POLLING
+// ========================================
+
+async function updateTelemetry() {
+    const revision = state.sourceRevision;
+    const source = state.source;
+
+    try {
+        const data = await fetchJSON(
+            sourceURL("/api/telemetry/latest/detailed", source)
+        );
+
+        if (revision !== state.sourceRevision) return;
+
+        state.detailed = data.status === "ok" ? data : null;
+
+        const status = $("connectionStatus");
+
+        if (!state.detailed) {
+            status.textContent = "No source data";
+            status.className = "status";
+
+        } else if (isFresh()) {
+            status.textContent = "● Receiving · " + source;
+            status.className = "status live";
+
+        } else {
+            status.textContent = "● Stored data · " + source;
+            status.className = "status warning";
+        }
+
+        renderOverview();
+
+        if (state.page === "telemetry") {
+            renderSensorExplorer();
+        }
+
+    } catch (error) {
+        if (revision !== state.sourceRevision) return;
+
+        state.detailed = null;
+
+        setText("connectionStatus", "● API unavailable");
+        $("connectionStatus").className = "status offline";
+
+        renderOverview();
+
+        if (state.page === "telemetry") {
+            renderSensorExplorer();
+        }
+
+    } finally {
+        updateTripButtons();
+        setTimeout(updateTelemetry, 1000);
+    }
+}
+
+async function updateHistory() {
+    const revision = state.sourceRevision;
+    const source = state.source;
+
+    try {
+        const history = await fetchJSON(
+            sourceURL("/api/telemetry/history?limit=120", source)
+        );
+
+        if (revision !== state.sourceRevision) return;
+
+        state.history = [...history].reverse();
+
+        renderCharts();
+
+    } catch (error) {
+        if (revision !== state.sourceRevision) return;
+
+        state.history = [];
+        renderCharts();
+
+    } finally {
+        setTimeout(updateHistory, 2000);
+    }
+}
+
+async function updateStatistics() {
+    const revision = state.sourceRevision;
+    const source = state.source;
+
+    try {
+        const stats = await fetchJSON(
+            sourceURL("/api/statistics", source)
+        );
+
+        if (revision !== state.sourceRevision) return;
+
+        state.statistics = stats;
+
+        if (state.page === "performance") {
+            renderPerformance();
+        }
+
+    } catch (error) {
+        if (revision !== state.sourceRevision) return;
+
+        state.statistics = null;
+
+        if (state.page === "performance") {
+            renderPerformance();
+        }
+
+    } finally {
+        setTimeout(updateStatistics, 5000);
+    }
+}
+
+async function loadSensorDefinitions() {
+    try {
+        const result = await fetchJSON("/api/telemetry/sensors");
+
+        state.definitions = result.sensors || [];
+
+        if (state.page === "telemetry") renderSensorExplorer();
+        if (state.page === "performance") renderPerformance();
+
+    } catch (error) {
+        console.error("Sensor definitions unavailable:", error);
+
+        setTimeout(loadSensorDefinitions, 5000);
+    }
+}
+
+
+// ========================================
+// INITIALIZATION
+// ========================================
+
+loadSensorDefinitions();
+renderOverview();
+updateTelemetry();
+updateHistory();
+updateStatistics();
+updateActiveTrip();
+
+</script>
+
+</body>
+</html>
+hghfd[kpo[t]]

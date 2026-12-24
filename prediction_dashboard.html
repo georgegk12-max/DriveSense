@@ -1,0 +1,1882 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DriveSense | Predictive Intelligence</title>
+
+<style>
+
+:root {
+    --background: #080e19;
+    --panel: #111b2b;
+    --border: #253247;
+    --text: #e7eef9;
+    --muted: #8b9bb2;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 14px;
+}
+
+header {
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--border);
+    background: #0c1422;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--blue);
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 32px 4%;
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: -0.8px;
+    margin: 0 0 10px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+h3 {
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.notice {
+    border: 1px solid #665022;
+    background: #211c13;
+    color: #eac879;
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin: 22px 0;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metrics {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.two-column {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.three-column {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.metric-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 10px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.green {
+    color: var(--green);
+}
+
+.amber {
+    color: var(--amber);
+}
+
+.red {
+    color: var(--red);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.section-heading {
+    margin: 30px 0 16px;
+}
+
+.controls {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.control {
+    flex: 1;
+    min-width: 180px;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+select,
+button {
+    background: #0b1422;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 13px;
+    font: inherit;
+}
+
+select {
+    width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--blue);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.progress {
+    height: 7px;
+    border-radius: 6px;
+    background: #263449;
+    overflow: hidden;
+    margin: 9px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 6px;
+}
+
+.coverage-row {
+    margin-bottom: 16px;
+}
+
+.split {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.detail-row {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.detail-row:last-child {
+    border-bottom: 0;
+}
+
+.detail-row span:first-child {
+    color: var(--muted);
+}
+
+.chart {
+    width: 100%;
+    height: 280px;
+    display: block;
+}
+
+.chart-wrap {
+    position: relative;
+    min-width: 0;
+}
+
+.chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    background: #050b15;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px;
+    font-size: 12px;
+    z-index: 10;
+    white-space: pre-line;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.empty {
+    padding: 25px 12px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.error {
+    padding: 16px;
+    background: #29151a;
+    color: var(--red);
+    border: 1px solid #71303b;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+details {
+    margin-top: 14px;
+}
+
+summary {
+    color: var(--blue);
+    cursor: pointer;
+}
+
+pre {
+    overflow: auto;
+    max-height: 400px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px;
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+
+    .metrics,
+    .three-column {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .metrics,
+    .three-column {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        Drive<span>Sense</span> V1
+    </div>
+
+    <nav>
+        <a href="/">Live Dashboard</a>
+        <a href="/historical">Historical Analytics</a>
+        <a href="/prediction" class="active">
+            Predictive Intelligence
+        </a>
+    </nav>
+
+</header>
+
+<main>
+
+    <h1>Predictive Intelligence</h1>
+
+    <div class="subtitle">
+        Hybrid neural network and physical trend analysis
+        for developing automotive faults.
+    </div>
+
+    <div class="notice">
+        EXPERIMENTAL BENCH SYSTEM — Historical replay only.
+        Live inference is disabled. This model has not been
+        validated on a real vehicle. Model scores are not
+        calibrated probabilities.
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div class="grid metrics">
+
+        <div class="panel">
+            <div class="metric-label">Model status</div>
+            <div id="modelStatus" class="metric-value">
+                Loading
+            </div>
+            <div class="small">Frozen experimental model</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Prediction horizon</div>
+            <div id="horizon" class="metric-value">--</div>
+            <div class="small">Forward-looking analysis</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Historical predictions</div>
+            <div id="predictionCount" class="metric-value">--</div>
+            <div class="small">Accepted observation windows</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Evaluated sessions</div>
+            <div id="evaluatedSessions" class="metric-value">--</div>
+            <div class="small">Compatible historical recordings</div>
+        </div>
+
+    </div>
+
+    <div class="grid two-column">
+
+        <div class="panel">
+
+            <h2>Model Architecture</h2>
+
+            <div id="modelDetails"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Frozen Prediction Configuration</h2>
+
+            <div id="configurationDetails"></div>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-heading">Historical Prediction Explorer</h2>
+
+    <div class="panel">
+
+        <div class="controls">
+
+            <div class="control">
+
+                <label for="sessionSelect">
+                    Recorded session
+                </label>
+
+                <select id="sessionSelect"></select>
+
+            </div>
+
+            <div class="control">
+
+                <label for="targetSelect">
+                    Prediction target
+                </label>
+
+                <select id="targetSelect">
+
+                    <option value="overheating_risk">
+                        Engine Overheating
+                    </option>
+
+                    <option value="low_voltage_risk">
+                        Low Charging Voltage
+                    </option>
+
+                    <option value="high_voltage_risk">
+                        High Charging Voltage
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button id="refreshButton">
+                Refresh Reports
+            </button>
+
+        </div>
+
+        <p id="sessionStatus" class="subtitle"></p>
+
+    </div>
+
+    <div class="grid metrics" style="margin-top:16px">
+
+        <div class="panel">
+            <div class="metric-label">Recorded samples</div>
+            <div id="sessionSamples" class="metric-value">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Predictions</div>
+            <div id="sessionPredictions" class="metric-value">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Quality rejections</div>
+            <div id="sessionRejections" class="metric-value">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Warning activations</div>
+            <div id="sessionWarnings" class="metric-value">--</div>
+        </div>
+
+    </div>
+
+    <div id="targetCards" class="grid three-column"></div>
+
+    <div class="grid two-column">
+
+        <div class="panel">
+
+            <h2>Neural Network Prediction Score</h2>
+
+            <div class="legend">
+
+                <span>
+                    <i class="legend-dot"
+                       style="background:#38bdf8"></i>
+                    Model score
+                </span>
+
+                <span>
+                    <i class="legend-dot"
+                       style="background:#fbbf24"></i>
+                    Frozen threshold
+                </span>
+
+            </div>
+
+            <div class="chart-wrap">
+                <canvas id="scoreChart" class="chart"></canvas>
+                <div class="chart-tooltip"></div>
+            </div>
+
+            <div class="small">
+                Amber shading indicates active hybrid warnings.
+                Scores range from zero to one and do not represent
+                calibrated fault probabilities.
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Physical Trend Projection</h2>
+
+            <div class="legend">
+
+                <span>
+                    <i class="legend-dot"
+                       style="background:#38bdf8"></i>
+                    Observed value
+                </span>
+
+                <span>
+                    <i class="legend-dot"
+                       style="background:#a78bfa"></i>
+                    Projected value
+                </span>
+
+                <span>
+                    <i class="legend-dot"
+                       style="background:#f87171"></i>
+                    Fault threshold
+                </span>
+
+            </div>
+
+            <div class="chart-wrap">
+                <canvas id="physicalChart" class="chart"></canvas>
+                <div class="chart-tooltip"></div>
+            </div>
+
+            <div class="small">
+                The projected value is a linear extrapolation,
+                not a measured future sensor value.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="grid two-column">
+
+        <div class="panel">
+
+            <h2>Required Sensor Coverage</h2>
+
+            <div class="small" style="margin-bottom:20px">
+                Each 30-second observation window requires
+                at least 80% availability for every input sensor.
+                Session-wide coverage is informational.
+            </div>
+
+            <div id="sensorCoverage"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Predictive Warning Timeline</h2>
+
+            <div id="warningTimeline"></div>
+
+            <h2 style="margin-top:30px">
+                Historical Diagnostic Comparison
+            </h2>
+
+            <div id="diagnosticComparison"></div>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-heading">
+        Independent Model Evaluation
+    </h2>
+
+    <div class="grid metrics">
+
+        <div class="panel">
+            <div class="metric-label">Test sessions</div>
+            <div id="testSessions" class="metric-value">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Test windows</div>
+            <div id="testWindows" class="metric-value">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Configuration</div>
+            <div id="frozenStatus"
+                 class="metric-value"
+                 style="font-size:24px">--</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-label">Evaluation source</div>
+            <div id="evaluationSource"
+                 class="metric-value"
+                 style="font-size:24px">--</div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Independent Test Results</h2>
+
+        <div id="evaluationMetrics"></div>
+
+        <details>
+            <summary>Full independent evaluation results</summary>
+            <pre id="evaluationRaw"></pre>
+        </details>
+
+        <details>
+            <summary>Evaluation limitations</summary>
+            <div id="evaluationLimitations"></div>
+        </details>
+
+    </div>
+
+</main>
+
+<footer>
+    DriveSense V1 — Automotive Telemetry and Diagnostics System
+    | Experimental Predictive Intelligence
+</footer>
+
+<script>
+
+"use strict";
+
+const API = "/api/prediction";
+
+const TARGET_NAMES = {
+    overheating_risk: "Engine Overheating",
+    low_voltage_risk: "Low Charging Voltage",
+    high_voltage_risk: "High Charging Voltage"
+};
+
+const COLORS = {
+    blue: "#38bdf8",
+    green: "#34d399",
+    amber: "#fbbf24",
+    red: "#f87171",
+    purple: "#a78bfa",
+    muted: "#8b9bb2",
+    grid: "#253247"
+};
+
+const state = {
+    status: null,
+    configuration: null,
+    summary: null,
+    sessions: [],
+    evaluation: null,
+    comparison: null,
+    session: null,
+    history: [],
+    warnings: [],
+    coverage: null,
+    requestId: 0
+};
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+
+    return String(value ?? "--")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
+function formatNumber(value, digits = 0) {
+
+    if (value === null || value === undefined) {
+        return "--";
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return "--";
+    }
+
+    return number.toLocaleString("en-US", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+    });
+}
+
+function formatTime(seconds) {
+
+    const value = Math.max(0, Math.floor(seconds));
+
+    const minutes = Math.floor(value / 60);
+
+    const remainder = String(value % 60)
+        .padStart(2, "0");
+
+    return `${minutes}:${remainder}`;
+}
+
+function sensorLabel(name) {
+
+    return name
+        .replaceAll("_", " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function showError(error) {
+
+    $("error").textContent =
+        error.message || String(error);
+
+    $("error").classList.remove("hidden");
+}
+
+function clearError() {
+
+    $("error").classList.add("hidden");
+}
+
+async function getJSON(path) {
+
+    const response = await fetch(API + path, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+
+        throw new Error(
+            `${path}: HTTP ${response.status}`
+        );
+    }
+
+    return response.json();
+}
+
+function detailRow(label, value) {
+
+    return `
+        <div class="detail-row">
+            <span>${escapeHTML(label)}</span>
+            <strong>${escapeHTML(value)}</strong>
+        </div>
+    `;
+}
+
+function renderOverview() {
+
+    const status = state.status;
+    const summary = state.summary;
+
+    $("modelStatus").textContent =
+        status.status === "ready" ? "Ready" : status.status;
+
+    $("modelStatus").className =
+        "metric-value " +
+        (status.status === "ready" ? "green" : "amber");
+
+    $("horizon").textContent =
+        status.prediction_horizon_seconds + "s";
+
+    $("predictionCount").textContent =
+        status.historical_results_snapshot ? formatNumber(summary.predictions_generated) : "N/A";
+
+    $("evaluatedSessions").textContent =
+        status.historical_results_snapshot ? `${summary.evaluated_sessions}/${summary.historical_sessions}` : "N/A";
+
+    $("modelDetails").innerHTML = [
+
+        detailRow("Model version", status.model_version),
+
+        detailRow("Input sensors", status.sensor_count),
+
+        detailRow("Input features", status.feature_count),
+
+        detailRow(
+            "Observation window",
+            status.observation_window_seconds + " seconds"
+        ),
+
+        detailRow(
+            "Prediction interval",
+            status.prediction_interval_seconds + " seconds"
+        ),
+
+        detailRow(
+            "Prediction method",
+            "Neural network + physical projection"
+        ),
+
+        detailRow(
+            "Live inference",
+            status.live_inference_enabled ? "Enabled" : "Disabled"
+        )
+
+    ].join("");
+
+    $("configurationDetails").innerHTML =
+        Object.entries(state.configuration.targets)
+            .map(([target, config]) => `
+
+                <div style="margin-bottom:18px">
+
+                    <h3>
+                        ${escapeHTML(TARGET_NAMES[target] || target)}
+                    </h3>
+
+                    ${detailRow(
+                        "AI threshold",
+                        formatNumber(config.ai_threshold, 6)
+                    )}
+
+                    ${detailRow(
+                        "Required consecutive predictions",
+                        config.persistence_windows
+                    )}
+
+                </div>
+
+            `).join("");
+}
+
+function populateSessions(previousSelection) {
+
+    const select = $("sessionSelect");
+
+    select.replaceChildren();
+
+    for (const session of state.sessions) {
+
+        const option = document.createElement("option");
+
+        option.value = session.session_id;
+
+        option.textContent =
+            `Session ${session.session_id} — ` +
+            `${session.source || "Recorded"} — ` +
+            `${session.predictions_generated} predictions`;
+
+        select.appendChild(option);
+    }
+
+    const preferred =
+        state.sessions.find(
+            s => String(s.session_id) === previousSelection
+        )
+        || state.sessions.find(
+            s => s.warning_activations > 0
+        )
+        || state.sessions.find(
+            s => s.predictions_generated > 0
+        )
+        || state.sessions[0];
+
+    if (preferred) {
+
+        select.value = preferred.session_id;
+    }
+}
+
+function renderSession() {
+
+    const session = state.session;
+
+    if (!session) {
+        return;
+    }
+
+    $("sessionSamples").textContent =
+        formatNumber(session.recorded_samples);
+
+    $("sessionPredictions").textContent =
+        formatNumber(session.predictions_generated);
+
+    $("sessionRejections").textContent =
+        formatNumber(session.quality_rejections);
+
+    $("sessionWarnings").textContent =
+        formatNumber(session.warning_activations);
+
+    $("sessionStatus").textContent =
+        session.status === "evaluated"
+            ? "Historical inference available. Viewing recorded results."
+            : "Insufficient compatible telemetry. No prediction available.";
+
+    renderTargetCards();
+    renderCoverage();
+    renderWarnings();
+    renderComparison();
+    renderCharts();
+}
+
+function renderTargetCards() {
+
+    const latest = state.history.at(-1);
+
+    $("targetCards").innerHTML =
+        Object.entries(TARGET_NAMES)
+            .map(([target, name]) => {
+
+                const risk = latest?.targets?.[target];
+
+                const threshold =
+                    state.configuration.targets[target]
+                        .ai_threshold;
+
+                const score = risk?.prediction_score;
+
+                const peak =
+                    state.session.peak_prediction_scores?.[target];
+
+                const status = !risk
+                    ? "Insufficient data"
+                    : risk.current_fault
+                        ? "Threshold already crossed"
+                        : risk.active
+                            ? "Predictive warning"
+                            : "No predictive warning";
+
+                const color = !risk
+                    ? "amber"
+                    : risk.current_fault
+                        ? "red"
+                        : risk.active
+                            ? "amber"
+                            : "green";
+
+                const width = Number.isFinite(score)
+                    ? Math.max(0, Math.min(100, score * 100))
+                    : 0;
+
+                return `
+
+                    <div class="panel">
+
+                        <h3>${escapeHTML(name)}</h3>
+
+                        <div class="metric-value ${color}">
+                            ${formatNumber(score, 4)}
+                        </div>
+
+                        <div class="small">
+                            Latest accepted model score
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-fill"
+                                 style="width:${width}%">
+                            </div>
+                        </div>
+
+                        <p class="${color}">
+                            ${escapeHTML(status)}
+                        </p>
+
+                        ${detailRow(
+                            "Frozen threshold",
+                            formatNumber(threshold, 6)
+                        )}
+
+                        ${detailRow(
+                            "Peak session score",
+                            formatNumber(peak, 4)
+                        )}
+
+                        ${detailRow(
+                            "Last evaluated time",
+                            latest
+                                ? formatTime(latest.timestamp)
+                                : "--"
+                        )}
+
+                    </div>
+                `;
+
+            }).join("");
+}
+
+function renderCoverage() {
+
+    $("sensorCoverage").innerHTML =
+        state.coverage.sensors.map(sensor => {
+
+            const color = sensor.meets_requirement
+                ? COLORS.green
+                : COLORS.amber;
+
+            const width = Math.max(
+                0,
+                Math.min(100, sensor.coverage_pct)
+            );
+
+            return `
+
+                <div class="coverage-row">
+
+                    <div class="split">
+
+                        <span>
+                            ${escapeHTML(sensorLabel(sensor.sensor))}
+                        </span>
+
+                        <strong style="color:${color}">
+                            ${formatNumber(sensor.coverage_pct, 1)}%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div class="progress-fill"
+                             style="width:${width}%;background:${color}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+}
+
+function renderWarnings() {
+
+    if (!state.warnings.length) {
+
+        $("warningTimeline").innerHTML = `
+            <div class="empty">
+                No predictive warning events in this session.
+                This does not establish that the session
+                was fault-free.
+            </div>
+        `;
+
+        return;
+    }
+
+    $("warningTimeline").innerHTML = `
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Target</th>
+                        <th>Transition</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    ${state.warnings.map(event => `
+
+                        <tr>
+
+                            <td>
+                                ${formatTime(event.timestamp_second)}
+                            </td>
+
+                            <td>
+                                ${escapeHTML(
+                                    TARGET_NAMES[event.target]
+                                    || event.target
+                                )}
+                            </td>
+
+                            <td class="${
+                                event.transition === "activated"
+                                    ? "amber"
+                                    : "blue"
+                            }">
+                                ${escapeHTML(event.transition)}
+                            </td>
+
+                            <td>
+                                ${formatNumber(
+                                    event.prediction_score, 4
+                                )}
+                            </td>
+
+                        </tr>
+
+                    `).join("")}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    `;
+}
+
+function renderComparison() {
+
+    const comparisons =
+        state.comparison.comparisons.filter(
+            item => item.session_id === state.session.session_id
+        );
+
+    if (!comparisons.length) {
+
+        $("diagnosticComparison").innerHTML = `
+            <div class="empty">
+                No matched diagnostic activations available.
+                Historical advance-warning performance
+                has not been established.
+            </div>
+        `;
+
+        return;
+    }
+
+    $("diagnosticComparison").innerHTML =
+        comparisons.map(item => `
+
+            <div style="margin-bottom:15px">
+
+                <h3>
+                    ${escapeHTML(
+                        TARGET_NAMES[item.target] || item.target
+                    )}
+                </h3>
+
+                ${detailRow(
+                    "Diagnostic activation",
+                    formatTime(item.diagnostic_activation_second)
+                )}
+
+                ${detailRow(
+                    "Preceding warning",
+                    item.preceding_predictive_warning
+                        ? "Yes" : "No"
+                )}
+
+                ${detailRow(
+                    "Lead time",
+                    item.advance_warning_seconds === null
+                        ? "Unavailable"
+                        : formatNumber(
+                            item.advance_warning_seconds, 1
+                        ) + " seconds"
+                )}
+
+            </div>
+
+        `).join("");
+}
+
+function drawChart(canvas, options) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (rect.width <= 0) {
+        return;
+    }
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(rect.width * ratio);
+    canvas.height = Math.round(rect.height * ratio);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.scale(ratio, ratio);
+
+    const width = rect.width;
+    const height = rect.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const rows = options.rows;
+
+    const tooltip =
+        canvas.parentElement.querySelector(".chart-tooltip");
+
+    tooltip.style.display = "none";
+
+    canvas.onmousemove = null;
+    canvas.onmouseleave = null;
+
+    if (!rows.length) {
+
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = "13px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            "Insufficient prediction data",
+            width / 2,
+            height / 2
+        );
+
+        return;
+    }
+
+    const padding = {
+        left: 52,
+        right: 18,
+        top: 20,
+        bottom: 32
+    };
+
+    const plotWidth =
+        width - padding.left - padding.right;
+
+    const plotHeight =
+        height - padding.top - padding.bottom;
+
+    const firstTime = rows[0].time;
+
+    const lastTime = Math.max(
+        firstTime + 1,
+        rows.at(-1).time
+    );
+
+    const values = rows.flatMap(
+        row => options.series.map(
+            series => row[series.key]
+        )
+    ).filter(Number.isFinite);
+
+    values.push(options.threshold);
+
+    let minimum = options.minimum ?? Math.min(...values);
+
+    let maximum = options.maximum ?? Math.max(...values);
+
+    if (options.minimum === undefined) {
+
+        const margin = Math.max(
+            (maximum - minimum) * 0.12,
+            0.2
+        );
+
+        minimum -= margin;
+        maximum += margin;
+    }
+
+    if (maximum <= minimum) {
+        maximum = minimum + 1;
+    }
+
+    const x = time =>
+        padding.left +
+        (time - firstTime) /
+        (lastTime - firstTime) * plotWidth;
+
+    const y = value =>
+        padding.top +
+        (maximum - value) /
+        (maximum - minimum) * plotHeight;
+
+    ctx.font = "11px Arial";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 5; i++) {
+
+        const value =
+            minimum + (maximum - minimum) * i / 5;
+
+        const py = y(value);
+
+        ctx.strokeStyle = COLORS.grid;
+
+        ctx.beginPath();
+        ctx.moveTo(padding.left, py);
+        ctx.lineTo(width - padding.right, py);
+        ctx.stroke();
+
+        ctx.fillStyle = COLORS.muted;
+        ctx.textAlign = "right";
+
+        ctx.fillText(
+            value.toFixed(options.digits ?? 1),
+            padding.left - 8,
+            py + 4
+        );
+    }
+
+    for (let i = 0; i <= 4; i++) {
+
+        const time =
+            firstTime + (lastTime - firstTime) * i / 4;
+
+        ctx.fillStyle = COLORS.muted;
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            formatTime(time),
+            x(time),
+            height - 10
+        );
+    }
+
+    ctx.save();
+
+    ctx.beginPath();
+
+    ctx.rect(
+        padding.left,
+        padding.top,
+        plotWidth,
+        plotHeight
+    );
+
+    ctx.clip();
+
+    for (let i = 0; i < rows.length; i++) {
+
+        const row = rows[i];
+
+        if (!row.active) {
+            continue;
+        }
+
+        const next = rows[i + 1];
+
+        const endTime = next
+            ? Math.min(next.time, row.time + 5)
+            : row.time;
+
+        ctx.fillStyle = "rgba(251,191,36,0.12)";
+
+        ctx.fillRect(
+            x(row.time),
+            padding.top,
+            Math.max(2, x(endTime) - x(row.time)),
+            plotHeight
+        );
+    }
+
+    ctx.strokeStyle = options.thresholdColor;
+    ctx.setLineDash([6, 5]);
+
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y(options.threshold));
+    ctx.lineTo(width - padding.right, y(options.threshold));
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    for (const series of options.series) {
+
+        ctx.strokeStyle = series.color;
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+
+        let previousTime = null;
+
+        for (const row of rows) {
+
+            const value = row[series.key];
+
+            if (!Number.isFinite(value)) {
+
+                previousTime = null;
+                continue;
+            }
+
+            const px = x(row.time);
+            const py = y(value);
+
+            if (
+                previousTime === null ||
+                row.time - previousTime !== 5
+            ) {
+
+                ctx.moveTo(px, py);
+
+            } else {
+
+                ctx.lineTo(px, py);
+            }
+
+            previousTime = row.time;
+        }
+
+        ctx.stroke();
+
+        ctx.fillStyle = series.color;
+
+        for (const row of rows) {
+
+            if (!Number.isFinite(row[series.key])) {
+                continue;
+            }
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x(row.time),
+                y(row[series.key]),
+                2,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+        }
+    }
+
+    ctx.restore();
+
+    canvas.onmousemove = event => {
+
+        const bounds = canvas.getBoundingClientRect();
+
+        const mouseX = event.clientX - bounds.left;
+
+        const time =
+            firstTime +
+            (mouseX - padding.left) /
+            plotWidth * (lastTime - firstTime);
+
+        const nearest = rows.reduce(
+            (best, row) =>
+                Math.abs(row.time - time) <
+                Math.abs(best.time - time)
+                    ? row : best
+        );
+
+        tooltip.textContent = [
+
+            `Time: ${formatTime(nearest.time)}`,
+
+            ...options.series.map(series =>
+                `${series.label}: ` +
+                formatNumber(
+                    nearest[series.key],
+                    options.tooltipDigits ?? 3
+                )
+            ),
+
+            `Hybrid warning: ${nearest.active ? "Active" : "Inactive"}`
+
+        ].join("\n");
+
+        tooltip.style.display = "block";
+
+        tooltip.style.left =
+            Math.max(
+                0,
+                Math.min(
+                    mouseX + 12,
+                    width - tooltip.offsetWidth
+                )
+            ) + "px";
+
+        tooltip.style.top = "8px";
+    };
+
+    canvas.onmouseleave = () => {
+
+        tooltip.style.display = "none";
+    };
+}
+
+function renderCharts() {
+
+    if (!state.configuration) {
+        return;
+    }
+
+    const target = $("targetSelect").value;
+
+    const config = state.configuration.targets[target];
+
+    const rows = state.history
+        .filter(result => result.targets?.[target])
+        .map(result => {
+
+            const risk = result.targets[target];
+
+            return {
+                time: result.timestamp,
+                score: risk.prediction_score,
+                current: risk.current_value,
+                projected: risk.projected_value,
+                threshold: risk.physical_threshold,
+                active: risk.active
+            };
+        });
+
+    drawChart($("scoreChart"), {
+
+        rows,
+
+        minimum: 0,
+        maximum: 1,
+        digits: 2,
+        tooltipDigits: 6,
+
+        threshold: config.ai_threshold,
+        thresholdColor: COLORS.amber,
+
+        series: [{
+            key: "score",
+            label: "Model score",
+            color: COLORS.blue
+        }]
+
+    });
+
+    drawChart($("physicalChart"), {
+
+        rows,
+
+        digits: 1,
+        tooltipDigits: 2,
+
+        threshold: rows[0]?.threshold ?? 0,
+        thresholdColor: COLORS.red,
+
+        series: [
+
+            {
+                key: "current",
+                label: "Observed",
+                color: COLORS.blue
+            },
+
+            {
+                key: "projected",
+                label: "Projected",
+                color: COLORS.purple
+            }
+
+        ]
+
+    });
+}
+
+function renderEvaluation() {
+
+    const evaluation = state.evaluation;
+
+    $("testSessions").textContent =
+        formatNumber(evaluation.test_sessions);
+
+    $("testWindows").textContent =
+        formatNumber(evaluation.test_windows);
+
+    $("frozenStatus").textContent =
+        evaluation.configuration_frozen_before_test
+            ? "Frozen"
+            : "Not verified";
+
+    $("evaluationSource").textContent =
+        evaluation.evaluation_source === "synthetic"
+            ? "Synthetic"
+            : evaluation.evaluation_source;
+
+    $("evaluationRaw").textContent = JSON.stringify(
+        {
+            summary: evaluation.test_summary,
+            results: evaluation.test_results
+        },
+        null,
+        2
+    );
+
+    const summary = evaluation.test_summary;
+
+    function renderObject(object) {
+
+        if (object === null || object === undefined) {
+            return "--";
+        }
+
+        if (typeof object !== "object") {
+            return escapeHTML(object);
+        }
+
+        return Object.entries(object)
+            .map(([key, value]) => {
+
+                if (value && typeof value === "object") {
+
+                    return `
+
+                        <div style="margin:14px 0">
+
+                            <h3>${escapeHTML(sensorLabel(key))}</h3>
+
+                            ${renderObject(value)}
+
+                        </div>
+                    `;
+                }
+
+                return detailRow(
+                    sensorLabel(key),
+                    typeof value === "number"
+                        ? formatNumber(
+                            value,
+                            Number.isInteger(value) ? 0 : 4
+                        )
+                        : value
+                );
+
+            }).join("");
+    }
+
+    $("evaluationMetrics").innerHTML =
+        renderObject(summary);
+
+    $("evaluationLimitations").innerHTML =
+        (evaluation.limitations || [])
+            .map(item => `
+                <p class="small">
+                    ${escapeHTML(item)}
+                </p>
+            `).join("");
+}
+
+async function loadSession() {
+
+    const id = $("sessionSelect").value;
+
+    if (!id) {
+        return;
+    }
+
+    const requestId = ++state.requestId;
+
+    $("sessionStatus").textContent =
+        "Loading historical prediction results...";
+
+    try {
+
+        const base = `/historical/sessions/${id}`;
+
+        const [session, firstPage, warnings, coverage] =
+            await Promise.all([
+
+                getJSON(base),
+
+                getJSON(base + "/predictions?limit=5000"),
+
+                getJSON(base + "/warnings"),
+
+                getJSON(base + "/coverage")
+
+            ]);
+
+        const history = [...firstPage.predictions];
+
+        while (history.length < firstPage.total) {
+
+            const page = await getJSON(
+                base + "/predictions?limit=5000&offset=" +
+                history.length
+            );
+
+            if (!page.predictions.length) {
+
+                throw new Error(
+                    "Incomplete prediction history"
+                );
+            }
+
+            history.push(...page.predictions);
+        }
+
+        if (requestId !== state.requestId) {
+            return;
+        }
+
+        state.session = session;
+        state.history = history;
+        state.warnings = warnings.warnings;
+        state.coverage = coverage;
+
+        clearError();
+        renderSession();
+
+    } catch (error) {
+
+        if (requestId === state.requestId) {
+
+            showError(error);
+
+            $("sessionStatus").textContent =
+                "Unable to load selected session. " +
+                "Previous results may remain visible.";
+        }
+    }
+}
+
+async function initialize() {
+
+    const previousSelection = $("sessionSelect").value;
+
+    $("refreshButton").disabled = true;
+
+    clearError();
+
+    try {
+
+        const [status, configuration, evaluation] = await Promise.all([
+            getJSON("/status"), getJSON("/configuration"), getJSON("/evaluation")
+        ]);
+        const hasReplay = status.historical_results_snapshot;
+        const [summary, sessions, comparison] = hasReplay
+            ? await Promise.all([
+                getJSON("/historical/summary"),
+                getJSON("/historical/sessions"),
+                getJSON("/historical/diagnostic-comparison")
+            ])
+            : [{}, {sessions: []}, {comparisons: []}];
+
+        state.status = status;
+        state.configuration = configuration;
+        state.summary = summary;
+        state.sessions = sessions.sessions;
+        state.evaluation = evaluation;
+        state.comparison = comparison;
+
+        renderOverview();
+        renderEvaluation();
+        populateSessions(previousSelection);
+
+        $("sessionSelect").disabled = !state.sessions.length;
+        if (!hasReplay) {
+            $("sessionStatus").textContent =
+                "No replay snapshot. Import SD recordings and run uv run python -m ai.replay_history.";
+            $("sessionSelect").add(new Option("No local replay", ""));
+        } else {
+            await loadSession();
+        }
+
+    } catch (error) {
+
+        showError(error);
+
+        $("modelStatus").textContent = "Unavailable";
+
+        $("modelStatus").className =
+            "metric-value red";
+
+    } finally {
+
+        $("refreshButton").disabled = false;
+    }
+}
+
+$("sessionSelect").addEventListener(
+    "change",
+    loadSession
+);
+
+$("targetSelect").addEventListener(
+    "change",
+    renderCharts
+);
+
+$("refreshButton").addEventListener(
+    "click",
+    initialize
+);
+
+window.addEventListener(
+    "resize",
+    renderCharts
+);
+
+initialize();
+
+</script>
+
+</body>
+</html>

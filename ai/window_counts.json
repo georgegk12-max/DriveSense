@@ -1,0 +1,26 @@
+{
+  "source_sha256": "99bb52d28d19603a0a02bd59d594fa536c18e04a5458c13827cec250020abe2e",
+  "targets": {
+    "overheating_risk": {
+      "tp": 282,
+      "fp": 119,
+      "fn": 105,
+      "tn": 36630,
+      "excluded": 1645
+    },
+    "low_voltage_risk": {
+      "tp": 209,
+      "fp": 180,
+      "fn": 155,
+      "tn": 36420,
+      "excluded": 1817
+    },
+    "high_voltage_risk": {
+      "tp": 198,
+      "fp": 160,
+      "fn": 185,
+      "tn": 36072,
+      "excluded": 2166
+    }
+  }
+}

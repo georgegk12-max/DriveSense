@@ -1,0 +1,2315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DriveSense V1 | Historical Recordings</title>
+
+<style>
+
+:root {
+    --bg: #090f1b;
+    --sidebar: #0c1422;
+    --panel: #111b2b;
+    --border: #26364b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --orange: #fb923c;
+    --purple: #a78bfa;
+    --red: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+button, select, input, .button {
+    font: inherit;
+    background: #17263a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+button, select, .button {
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    border-color: var(--blue);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 225px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 26px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    padding: 0 10px;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    padding: 8px 10px 28px;
+    line-height: 1.6;
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 10px;
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    padding: 13px 12px;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+}
+
+.nav-button:hover {
+    color: var(--text);
+    background: #17263a;
+}
+
+.nav-button.active {
+    color: var(--blue);
+    background: #132c40;
+    border-color: #244a63;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: var(--muted);
+    padding: 12px 10px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.main {
+    margin-left: 225px;
+    padding: 26px 30px;
+    max-width: 1900px;
+}
+
+.topbar, .panel-header, .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.topbar {
+    margin-bottom: 24px;
+}
+
+.panel-header {
+    margin-bottom: 16px;
+}
+
+.controls {
+    justify-content: flex-start;
+}
+
+h1 {
+    font-size: 29px;
+    margin: 0 0 6px;
+    letter-spacing: -.7px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 16px;
+}
+
+.panel-header h2 {
+    margin: 0;
+}
+
+.muted, .subtitle, .caption {
+    color: var(--muted);
+}
+
+.caption {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.banner {
+    background: #102033;
+    border: 1px solid #24445e;
+    color: #a5c7df;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.section {
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.metric-value {
+    font-size: 29px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.blue { color: var(--blue); }
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+.purple { color: var(--purple); }
+
+.status {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+th, td {
+    padding: 13px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+tbody tr:hover {
+    background: #162337;
+}
+
+tbody tr.selected {
+    background: #173047;
+}
+
+canvas {
+    width: 100%;
+    height: 240px;
+    display: block;
+}
+
+#sensorChart {
+    height: 320px;
+    cursor: crosshair;
+}
+
+.chart-wrapper {
+    position: relative;
+}
+
+.chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #090f1b;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 12px;
+    line-height: 1.7;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+.progress-track {
+    height: 6px;
+    border-radius: 10px;
+    background: var(--border);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 10px;
+}
+
+.event {
+    border-left: 3px solid var(--muted);
+    background: #0d1726;
+    border-radius: 7px;
+    padding: 15px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+.event.warning {
+    border-color: var(--orange);
+}
+
+.event.critical {
+    border-color: var(--red);
+}
+
+.event.resolved {
+    border-color: var(--green);
+}
+
+.event-title {
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.event-meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
+
+.error {
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    padding: 24px 10px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1150px) {
+    .grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar-footer, .brand-subtitle, .nav-label {
+        display: none;
+    }
+
+    .navigation {
+        display: flex;
+        overflow-x: auto;
+        margin-top: 14px;
+        gap: 5px;
+    }
+
+    .nav-button {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .grid.two {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-value {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    select {
+        max-width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        Drive<span>Sense</span>
+    </div>
+
+    <div class="brand-subtitle">
+        AUTOMOTIVE ENGINEERING<br>
+        TELEMETRY PLATFORM · V1
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav class="navigation">
+        <a class="nav-button" href="/prediction">Predictions</a>
+
+        <a class="nav-button" href="/">
+            ◉ Live Dashboard
+        </a>
+
+        <a class="nav-button active" href="/historical">
+            ▤ Historical Recordings
+        </a>
+
+        <a class="nav-button" href="/docs"
+           target="_blank" rel="noopener">
+            ≋ API Documentation
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        DEVELOPMENT BUILD<br>
+        Historical Analysis v1.0.0<br>
+        Local engineering workspace
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Historical Recordings</h1>
+
+            <div class="subtitle">
+                Recorded telemetry, performance and diagnostic analysis
+            </div>
+        </div>
+
+        <div class="controls">
+
+            <span class="status" id="apiStatus">
+                Connecting...
+            </span>
+
+            <button id="refreshButton">
+                Refresh Data
+            </button>
+
+        </div>
+
+    </header>
+
+    <div class="banner">
+        BENCH DEVELOPMENT MODE — Historical measurements originate
+        from simulation or the ESP32 vehicle emulator.
+        These recordings are not actual vehicle drives.
+        Diagnostic thresholds remain experimental.
+    </div>
+
+    <div id="errorMessage" class="error" hidden></div>
+
+    <!-- DATABASE OVERVIEW -->
+
+    <div class="grid four section" id="summaryMetrics"></div>
+
+    <!-- RECORDING LIBRARY -->
+
+    <div class="panel section">
+
+        <div class="panel-header">
+
+            <h2>Recording Library</h2>
+
+            <div class="controls">
+
+                <label for="sourceFilter" class="muted">
+                    Source
+                </label>
+
+                <select id="sourceFilter">
+                    <option value="All">All Sources</option>
+                    <option value="Emulator">ESP32 Emulator</option>
+                    <option value="Simulation">Simulation</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Session</th>
+                        <th>Recording</th>
+                        <th>Source</th>
+                        <th>Duration</th>
+                        <th>Samples</th>
+                        <th>Events</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sessionBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="controls" style="margin-top:16px">
+
+            <button id="previousPage">Previous</button>
+
+            <span id="pageInfo" class="muted"></span>
+
+            <button id="nextPage">Next</button>
+
+        </div>
+
+    </div>
+
+    <!-- SELECTED SESSION -->
+
+    <div id="sessionContent" hidden>
+
+        <div class="panel section">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2 id="sessionTitle">
+                        Selected Recording
+                    </h2>
+
+                    <div id="sessionSubtitle" class="caption"></div>
+                </div>
+
+                <a id="exportButton" class="button">
+                    Export CSV
+                </a>
+
+            </div>
+
+            <div class="grid four" id="sessionMetrics"></div>
+
+            <div class="caption">
+                Distance and activity statistics are estimated from
+                valid recorded speed intervals.
+            </div>
+
+        </div>
+
+        <!-- PRIMARY CHARTS -->
+
+        <div class="grid two section">
+
+            <div class="panel">
+                <h2>Vehicle Speed</h2>
+                <canvas id="speedChart"></canvas>
+                <div class="caption">Speed · MPH</div>
+            </div>
+
+            <div class="panel">
+                <h2>Engine Speed</h2>
+                <canvas id="rpmChart"></canvas>
+                <div class="caption">Engine speed · RPM</div>
+            </div>
+
+            <div class="panel">
+                <h2>Coolant Temperature</h2>
+                <canvas id="coolantChart"></canvas>
+                <div class="caption">
+                    Coolant temperature · °F
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Adapter Voltage</h2>
+                <canvas id="voltageChart"></canvas>
+                <div class="caption">Adapter voltage · V</div>
+            </div>
+
+        </div>
+
+        <!-- INTERACTIVE SENSOR EXPLORER -->
+
+        <div class="panel section">
+
+            <div class="panel-header">
+
+                <h2>Historical Sensor Explorer</h2>
+
+                <div class="controls">
+
+                    <label for="sensorSelect" class="muted">
+                        Sensor
+                    </label>
+
+                    <select id="sensorSelect"></select>
+
+                </div>
+
+            </div>
+
+            <div class="grid four section" id="sensorMetrics"></div>
+
+            <div class="chart-wrapper" id="sensorChartWrapper">
+
+                <canvas id="sensorChart"></canvas>
+
+                <div id="chartTooltip"
+                     class="chart-tooltip" hidden>
+                </div>
+
+            </div>
+
+            <div id="sensorChartCaption" class="caption"></div>
+
+            <div class="caption">
+                Hover over the graph to inspect recorded values.
+                Invalid and unavailable measurements are excluded.
+                Gaps longer than five seconds are not connected.
+            </div>
+
+        </div>
+
+        <!-- DIAGNOSTIC EVENTS -->
+
+        <div class="panel section">
+
+            <div class="panel-header">
+
+                <h2>Diagnostic Event Timeline</h2>
+
+                <span class="muted" id="eventCount"></span>
+
+            </div>
+
+            <div id="eventTimeline"></div>
+
+            <div class="caption">
+                Events represent diagnostic state transitions,
+                not necessarily separate faults.
+                Event timestamps are relative to device uptime.
+            </div>
+
+        </div>
+
+        <!-- DATA QUALITY -->
+
+        <div class="panel section">
+
+            <div class="panel-header">
+
+                <h2>Sensor Statistics & Data Quality</h2>
+
+                <input id="sensorSearch"
+                       placeholder="Search sensors..."
+                       aria-label="Search historical sensors">
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Sensor</th>
+                            <th>Unit</th>
+                            <th>Minimum</th>
+                            <th>Maximum</th>
+                            <th>Average</th>
+                            <th>Valid Samples</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sensorStatisticsBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="caption">
+                Statistics include only valid measurements.
+                Availability describes captured sensor records,
+                not independent ECU polling frequency.
+            </div>
+
+        </div>
+
+        <!-- AI DEVELOPMENT -->
+
+        <div class="panel section">
+
+            <div class="panel-header">
+
+                <h2>Predictive Intelligence</h2>
+
+                <span class="status purple">Experimental</span>
+            </div>
+            <p>Review synthetic evaluation results and available historical warnings.
+            Scores are uncalibrated. Imported sessions require a separate replay.</p>
+            <a class="button" href="/prediction">Open predictions</a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        DriveSense V1 · Historical Telemetry Analysis<br>
+        Independent automotive engineering development project
+    </footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+// ==========================================
+// APPLICATION STATE
+// ==========================================
+
+const state = {
+    definitions: [],
+    sessions: [],
+    selectedSession: null,
+    statistics: null,
+    telemetry: [],
+    events: [],
+    pageOffset: 0,
+    pageSize: 25,
+    libraryRevision: 0,
+    sessionRevision: 0,
+    chartGeometry: null
+};
+
+const $ = id => document.getElementById(id);
+
+const colors = {
+    blue: "#38bdf8",
+    green: "#34d399",
+    orange: "#fb923c",
+    purple: "#a78bfa",
+    red: "#f87171",
+    muted: "#94a3b8",
+    border: "#26364b"
+};
+
+
+// ==========================================
+// DOM HELPERS
+// ==========================================
+
+function element(tag, className = "", text = "") {
+
+    const node = document.createElement(tag);
+
+    if (className) {
+        node.className = className;
+    }
+
+    node.textContent = text;
+
+    return node;
+}
+
+
+function addCell(row, value, className = "") {
+
+    const cell = element(
+        "td",
+        className,
+        value ?? "--"
+    );
+
+    row.appendChild(cell);
+
+    return cell;
+}
+
+
+function emptyTable(body, columns, message) {
+
+    const row = element("tr");
+    const cell = element("td", "empty", message);
+
+    cell.colSpan = columns;
+
+    row.appendChild(cell);
+
+    body.replaceChildren(row);
+}
+
+
+function metric(label, value, color = "") {
+
+    const card = element("div", "panel");
+
+    card.append(
+        element("div", "metric-label", label),
+        element("div", "metric-value " + color, value)
+    );
+
+    return card;
+}
+
+
+function formatNumber(value, digits = 2) {
+
+    if (!Number.isFinite(value)) {
+        return "--";
+    }
+
+    return value.toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: digits
+    });
+}
+
+
+function formatDuration(seconds) {
+
+    if (!Number.isFinite(seconds) || seconds < 0) {
+        return "--";
+    }
+
+    const total = Math.floor(seconds);
+
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const remaining = total % 60;
+
+    return (
+        (hours ? `${hours}h ` : "")
+        + `${minutes}m ${remaining}s`
+    );
+}
+
+
+function formatTime(seconds) {
+
+    if (!Number.isFinite(seconds)) {
+        return "--";
+    }
+
+    const total = Math.max(0, Math.floor(seconds));
+
+    const minutes = Math.floor(total / 60);
+    const remaining = total % 60;
+
+    return `${minutes}:${String(remaining).padStart(2, "0")}`;
+}
+
+
+function measurement(value, unit, digits = 2) {
+
+    return Number.isFinite(value)
+        ? `${formatNumber(value, digits)} ${unit}`
+        : "--";
+}
+
+
+function showError(message) {
+
+    $("errorMessage").textContent = message;
+    $("errorMessage").hidden = false;
+}
+
+
+function clearError() {
+
+    $("errorMessage").hidden = true;
+}
+
+
+function setStatus(message, color = "") {
+
+    $("apiStatus").textContent = message;
+    $("apiStatus").className = "status " + color;
+}
+
+
+// ==========================================
+// HTTP CLIENT
+// ==========================================
+
+async function fetchJSON(url) {
+
+    const response = await fetch(url, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+
+        throw new Error(
+            `HTTP ${response.status}: ${url}`
+        );
+    }
+
+    return response.json();
+}
+
+
+// ==========================================
+// HISTORICAL SUMMARY
+// ==========================================
+
+async function loadSummary() {
+
+    const data = await fetchJSON(
+        "/api/historical/summary"
+    );
+
+    $("summaryMetrics").replaceChildren(
+
+        metric(
+            "Recording Sessions",
+            formatNumber(data.recording_sessions, 0),
+            "blue"
+        ),
+
+        metric(
+            "Total Recorded Time",
+            formatDuration(data.total_duration_seconds)
+        ),
+
+        metric(
+            "Telemetry Samples",
+            formatNumber(data.telemetry_records, 0),
+            "green"
+        ),
+
+        metric(
+            "Diagnostic Events",
+            formatNumber(data.diagnostic_events, 0),
+            "orange"
+        )
+    );
+}
+
+
+// ==========================================
+// SENSOR DEFINITIONS
+// ==========================================
+
+async function loadDefinitions() {
+
+    const result = await fetchJSON(
+        "/api/telemetry/sensors"
+    );
+
+    state.definitions = result.sensors || [];
+
+    const select = $("sensorSelect");
+
+    select.replaceChildren();
+
+    for (const definition of state.definitions) {
+
+        const option = element(
+            "option",
+            "",
+            `${definition.label} (${definition.unit})`
+        );
+
+        option.value = definition.field;
+
+        select.appendChild(option);
+    }
+
+    select.value = "coolant_temp_f";
+}
+
+
+function getDefinition(field) {
+
+    return state.definitions.find(
+        definition => definition.field === field
+    ) || {
+        field,
+        label: field,
+        unit: ""
+    };
+}
+
+
+// ==========================================
+// RECORDING LIBRARY
+// ==========================================
+
+function renderSessions() {
+
+    const body = $("sessionBody");
+
+    body.replaceChildren();
+
+    for (const session of state.sessions) {
+
+        const row = element("tr");
+
+        if (session.id === state.selectedSession?.id) {
+            row.classList.add("selected");
+        }
+
+        addCell(row, "#" + session.id);
+        addCell(row, session.filename);
+        addCell(row, session.source);
+
+        addCell(
+            row,
+            formatDuration(session.duration_ms / 1000)
+        );
+
+        addCell(
+            row,
+            formatNumber(session.sample_count, 0)
+        );
+
+        addCell(
+            row,
+            session.diagnostic_event_count,
+            session.diagnostic_event_count ? "orange" : "muted"
+        );
+
+        const action = element("td");
+
+        const button = element(
+            "button",
+            "",
+            "Analyze"
+        );
+
+        button.addEventListener(
+            "click",
+            () => loadSession(session.id)
+        );
+
+        action.appendChild(button);
+        row.appendChild(action);
+
+        body.appendChild(row);
+    }
+
+    if (!state.sessions.length) {
+
+        emptyTable(
+            body,
+            7,
+            "No recordings found."
+        );
+    }
+
+    $("previousPage").disabled = (
+        state.pageOffset === 0
+    );
+
+    $("nextPage").disabled = (
+        state.sessions.length < state.pageSize
+    );
+
+    $("pageInfo").textContent = state.sessions.length
+        ? `Showing ${state.pageOffset + 1}–${
+            state.pageOffset + state.sessions.length
+        }`
+        : "No recordings";
+}
+
+
+async function loadSessions(autoSelect = true) {
+
+    const revision = ++state.libraryRevision;
+
+    const source = $("sourceFilter").value;
+
+    const params = new URLSearchParams({
+        limit: state.pageSize,
+        offset: state.pageOffset
+    });
+
+    if (source !== "All") {
+        params.set("source", source);
+    }
+
+    const result = await fetchJSON(
+        `/api/historical/sessions?${params}`
+    );
+
+    if (revision !== state.libraryRevision) {
+        return;
+    }
+
+    state.sessions = result.sessions || [];
+
+    renderSessions();
+
+    if (!autoSelect) {
+        return;
+    }
+
+    if (!state.sessions.length) {
+
+        state.sessionRevision++;
+        state.selectedSession = null;
+        state.telemetry = [];
+        state.events = [];
+        state.statistics = null;
+
+        $("sessionContent").hidden = true;
+
+        return;
+    }
+
+    const previous = state.sessions.find(
+        session => session.id === state.selectedSession?.id
+    );
+
+    const selected = previous || state.sessions.reduce(
+        (largest, current) =>
+            current.sample_count > largest.sample_count
+                ? current
+                : largest
+    );
+
+    await loadSession(selected.id);
+}
+
+
+// ==========================================
+// PAGINATED TELEMETRY
+// ==========================================
+
+async function loadTelemetry(sessionId, revision) {
+
+    const records = [];
+
+    let offset = 0;
+
+    const pageSize = 1000;
+
+    while (true) {
+
+        const result = await fetchJSON(
+            `/api/historical/sessions/${sessionId}/telemetry`
+            + `?limit=${pageSize}&offset=${offset}`
+            + "&include_metadata=true"
+        );
+
+        if (revision !== state.sessionRevision) {
+            return null;
+        }
+
+        const page = result.telemetry || [];
+
+        records.push(...page);
+
+        offset += page.length;
+
+        if (!result.has_more) {
+            break;
+        }
+
+        if (!page.length) {
+
+            throw new Error(
+                "Incomplete telemetry pagination."
+            );
+        }
+    }
+
+    return records;
+}
+
+
+async function loadEvents(sessionId, revision) {
+
+    const events = [];
+
+    let offset = 0;
+
+    const pageSize = 1000;
+
+    while (true) {
+
+        const result = await fetchJSON(
+            `/api/historical/sessions/${sessionId}/events`
+            + `?limit=${pageSize}&offset=${offset}`
+        );
+
+        if (revision !== state.sessionRevision) {
+            return null;
+        }
+
+        const page = result.events || [];
+
+        events.push(...page);
+
+        offset += page.length;
+
+        if (page.length < pageSize) {
+            break;
+        }
+    }
+
+    return events;
+}
+
+
+// ==========================================
+// SELECTED SESSION
+// ==========================================
+
+async function loadSession(sessionId) {
+
+    const revision = ++state.sessionRevision;
+
+    clearError();
+
+    $("sessionContent").hidden = true;
+
+    setStatus("Loading recording...", "blue");
+
+    try {
+
+        const [session, statistics, telemetry, events] =
+            await Promise.all([
+
+                fetchJSON(
+                    `/api/historical/sessions/${sessionId}`
+                ),
+
+                fetchJSON(
+                    `/api/historical/sessions/${sessionId}/statistics`
+                ),
+
+                loadTelemetry(sessionId, revision),
+
+                loadEvents(sessionId, revision)
+            ]);
+
+        if (revision !== state.sessionRevision) {
+            return;
+        }
+
+        if (!telemetry || !events) {
+            return;
+        }
+
+        if (telemetry.length !== session.sample_count) {
+
+            throw new Error(
+                "Retrieved telemetry count does not match session."
+            );
+        }
+
+        state.selectedSession = session;
+        state.statistics = statistics;
+        state.telemetry = telemetry;
+        state.events = events;
+
+        $("sessionContent").hidden = false;
+
+        renderSessions();
+        renderSessionMetrics();
+        renderSensorStatistics();
+        renderEvents();
+        renderAllCharts();
+
+        setStatus("Historical API online", "green");
+
+    } catch (error) {
+
+        if (revision !== state.sessionRevision) {
+            return;
+        }
+
+        $("sessionContent").hidden = true;
+
+        showError(error.message);
+
+        setStatus("Recording unavailable", "red");
+    }
+}
+
+
+function renderSessionMetrics() {
+
+    const session = state.selectedSession;
+    const stats = state.statistics;
+
+    $("sessionTitle").textContent = session.filename;
+
+    $("sessionSubtitle").textContent =
+        `Session #${session.id} · ${session.source}`
+        + ` · ${formatNumber(session.sample_count, 0)} samples`;
+
+    $("exportButton").href =
+        `/api/historical/sessions/${session.id}/export`;
+
+    const sensors = stats.sensor_statistics || {};
+
+    $("sessionMetrics").replaceChildren(
+
+        metric(
+            "Duration",
+            formatDuration(stats.duration_seconds)
+        ),
+
+        metric(
+            "Estimated Distance",
+            measurement(stats.distance_miles, "mi", 4),
+            "blue"
+        ),
+
+        metric(
+            "Average Speed",
+            measurement(stats.average_speed_mph, "MPH")
+        ),
+
+        metric(
+            "Peak Coolant",
+            measurement(
+                sensors.coolant_temp_f?.maximum,
+                "°F",
+                1
+            ),
+            "orange"
+        ),
+
+        metric(
+            "Moving Time",
+            formatDuration(stats.moving_seconds)
+        ),
+
+        metric(
+            "Idle Time",
+            formatDuration(stats.idle_seconds)
+        ),
+
+        metric(
+            "Speed Interval Coverage",
+            measurement(stats.coverage_pct, "%"),
+            "green"
+        ),
+
+        metric(
+            "Diagnostic Events",
+            formatNumber(stats.diagnostic_event_count, 0),
+            "purple"
+        )
+    );
+}
+
+
+// ==========================================
+// CHART ENGINE
+// ==========================================
+
+function getValidValue(record, field) {
+
+    const metadata = record.sensor_metadata?.[field];
+
+    const value = record[field];
+
+    if (
+        metadata?.status !== "Valid"
+        || !Number.isFinite(value)
+    ) {
+        return null;
+    }
+
+    return value;
+}
+
+
+function drawChart(canvasId, field, color) {
+
+    const canvas = $(canvasId);
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (rect.width <= 0 || rect.height <= 0) {
+        return;
+    }
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(rect.width * ratio);
+    canvas.height = Math.round(rect.height * ratio);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.scale(ratio, ratio);
+
+    const width = rect.width;
+    const height = rect.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const left = 65;
+    const right = 20;
+    const top = 20;
+    const bottom = 35;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    if (plotWidth <= 0 || plotHeight <= 0) {
+        return;
+    }
+
+    const records = state.telemetry;
+
+    const validValues = records
+        .map(record => getValidValue(record, field))
+        .filter(value => value !== null);
+
+    if (!validValues.length) {
+
+        ctx.fillStyle = colors.muted;
+        ctx.font = "13px Segoe UI";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            "No valid measurements available",
+            width / 2,
+            height / 2
+        );
+
+        if (canvasId === "sensorChart") {
+            state.chartGeometry = null;
+        }
+
+        return;
+    }
+
+    let minimum = Infinity;
+    let maximum = -Infinity;
+
+    for (const value of validValues) {
+
+        minimum = Math.min(minimum, value);
+        maximum = Math.max(maximum, value);
+    }
+
+    const thresholds = [];
+
+    if (field === "coolant_temp_f") {
+
+        thresholds.push(
+            {
+                value: 230,
+                label: "Warning",
+                color: colors.orange
+            },
+            {
+                value: 250,
+                label: "Critical",
+                color: colors.red
+            }
+        );
+    }
+
+    if (field === "adapter_voltage") {
+
+        thresholds.push({
+            value: 12,
+            label: "Low voltage reference",
+            color: colors.orange
+        });
+    }
+
+    for (const threshold of thresholds) {
+
+        minimum = Math.min(minimum, threshold.value);
+        maximum = Math.max(maximum, threshold.value);
+    }
+
+    const range = maximum - minimum;
+
+    const padding = range > 0
+        ? range * 0.1
+        : Math.max(Math.abs(maximum) * 0.05, 0.5);
+
+    minimum -= padding;
+    maximum += padding;
+
+    const start = 0;
+
+    const end = Math.max(
+        records[records.length - 1].elapsed_ms / 1000,
+        1
+    );
+
+    const xFor = seconds =>
+        left + (seconds - start) / (end - start) * plotWidth;
+
+    const yFor = value =>
+        top + (maximum - value)
+        / (maximum - minimum) * plotHeight;
+
+    ctx.font = "11px Segoe UI";
+    ctx.lineWidth = 1;
+
+    // Horizontal grid lines.
+
+    for (let index = 0; index <= 4; index++) {
+
+        const fraction = index / 4;
+
+        const y = top + fraction * plotHeight;
+
+        const value = maximum
+            - fraction * (maximum - minimum);
+
+        ctx.strokeStyle = colors.border;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = colors.muted;
+        ctx.textAlign = "right";
+
+        ctx.fillText(
+            formatNumber(value, 2),
+            left - 8,
+            y + 4
+        );
+    }
+
+    // Elapsed time axis.
+
+    for (let index = 0; index <= 4; index++) {
+
+        const fraction = index / 4;
+
+        const seconds = start
+            + fraction * (end - start);
+
+        const x = xFor(seconds);
+
+        ctx.fillStyle = colors.muted;
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            formatTime(seconds),
+            x,
+            height - 10
+        );
+    }
+
+    // Experimental threshold references.
+
+    for (const threshold of thresholds) {
+
+        const y = yFor(threshold.value);
+
+        ctx.save();
+
+        ctx.strokeStyle = threshold.color;
+        ctx.setLineDash([5, 5]);
+        ctx.globalAlpha = 0.75;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.restore();
+
+        ctx.fillStyle = threshold.color;
+        ctx.textAlign = "right";
+
+        ctx.fillText(
+            threshold.label,
+            width - right - 4,
+            y - 5
+        );
+    }
+
+    // Plot valid measurements only.
+
+    ctx.save();
+
+    ctx.beginPath();
+
+    ctx.rect(
+        left,
+        top,
+        plotWidth,
+        plotHeight
+    );
+
+    ctx.clip();
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+
+    let previousTime = null;
+    let segmentOpen = false;
+
+    for (const record of records) {
+
+        const value = getValidValue(record, field);
+
+        const seconds = record.elapsed_ms / 1000;
+
+        if (value === null) {
+
+            segmentOpen = false;
+            previousTime = null;
+
+            continue;
+        }
+
+        const x = xFor(seconds);
+        const y = yFor(value);
+
+        if (
+            !segmentOpen
+            || previousTime === null
+            || seconds - previousTime > 5
+        ) {
+
+            ctx.moveTo(x, y);
+
+        } else {
+
+            ctx.lineTo(x, y);
+        }
+
+        segmentOpen = true;
+        previousTime = seconds;
+    }
+
+    ctx.stroke();
+
+    // Draw individual valid points for short or sparse recordings.
+
+    if (validValues.length <= 100) {
+
+        ctx.fillStyle = color;
+
+        for (const record of records) {
+
+            const value = getValidValue(record, field);
+
+            if (value === null) {
+                continue;
+            }
+
+            ctx.beginPath();
+
+            ctx.arc(
+                xFor(record.elapsed_ms / 1000),
+                yFor(value),
+                2,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+        }
+    }
+
+    ctx.restore();
+
+    if (canvasId === "sensorChart") {
+
+        state.chartGeometry = {
+            left,
+            right,
+            top,
+            bottom,
+            plotWidth,
+            plotHeight,
+            start,
+            end,
+            field
+        };
+    }
+}
+
+
+// ==========================================
+// SENSOR EXPLORER
+// ==========================================
+
+function renderSensorExplorer() {
+
+    const field = $("sensorSelect").value;
+
+    if (!field || !state.statistics) {
+        return;
+    }
+
+    const definition = getDefinition(field);
+
+    const sensor = (
+        state.statistics.sensor_statistics?.[field]
+        || {}
+    );
+
+    $("sensorMetrics").replaceChildren(
+
+        metric(
+            "Minimum",
+            measurement(sensor.minimum, definition.unit)
+        ),
+
+        metric(
+            "Maximum",
+            measurement(sensor.maximum, definition.unit)
+        ),
+
+        metric(
+            "Average",
+            measurement(sensor.average, definition.unit)
+        ),
+
+        metric(
+            "Availability",
+            measurement(sensor.availability_pct, "%"),
+            "green"
+        )
+    );
+
+    $("sensorChartCaption").textContent =
+        `${definition.label} · ${definition.unit}`
+        + ` · ${formatNumber(sensor.valid_samples, 0)} valid samples`
+        + " · Elapsed recording time";
+
+    $("chartTooltip").hidden = true;
+
+    drawChart(
+        "sensorChart",
+        field,
+        colors.blue
+    );
+}
+
+
+function renderAllCharts() {
+
+    if (!state.selectedSession) {
+        return;
+    }
+
+    drawChart(
+        "speedChart",
+        "speed_mph",
+        colors.blue
+    );
+
+    drawChart(
+        "rpmChart",
+        "engine_rpm",
+        colors.purple
+    );
+
+    drawChart(
+        "coolantChart",
+        "coolant_temp_f",
+        colors.orange
+    );
+
+    drawChart(
+        "voltageChart",
+        "adapter_voltage",
+        colors.green
+    );
+
+    renderSensorExplorer();
+}
+
+
+// ==========================================
+// CHART TOOLTIP
+// ==========================================
+
+$("sensorChart").addEventListener(
+    "mousemove",
+    event => {
+
+        const geometry = state.chartGeometry;
+
+        const tooltip = $("chartTooltip");
+
+        if (!geometry || !state.telemetry.length) {
+
+            tooltip.hidden = true;
+
+            return;
+        }
+
+        const rect = event.currentTarget
+            .getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        if (
+            x < geometry.left
+            || x > rect.width - geometry.right
+            || y < geometry.top
+            || y > rect.height - geometry.bottom
+        ) {
+
+            tooltip.hidden = true;
+
+            return;
+        }
+
+        const targetTime = geometry.start
+            + (x - geometry.left)
+            / geometry.plotWidth
+            * (geometry.end - geometry.start);
+
+        let low = 0;
+        let high = state.telemetry.length - 1;
+
+        while (low < high) {
+
+            const middle = Math.floor(
+                (low + high) / 2
+            );
+
+            if (
+                state.telemetry[middle].elapsed_ms / 1000
+                < targetTime
+            ) {
+
+                low = middle + 1;
+
+            } else {
+
+                high = middle;
+            }
+        }
+
+        let nearest = state.telemetry[low];
+
+        if (low > 0) {
+
+            const previous = state.telemetry[low - 1];
+
+            if (
+                Math.abs(previous.elapsed_ms / 1000 - targetTime)
+                < Math.abs(nearest.elapsed_ms / 1000 - targetTime)
+            ) {
+
+                nearest = previous;
+            }
+        }
+
+        const field = geometry.field;
+
+        const definition = getDefinition(field);
+
+        const value = getValidValue(nearest, field);
+
+        const metadata = nearest.sensor_metadata?.[field];
+
+        tooltip.replaceChildren(
+
+            element(
+                "strong",
+                "",
+                definition.label
+            ),
+
+            element(
+                "div",
+                "",
+                `Time: ${formatTime(nearest.elapsed_ms / 1000)}`
+            ),
+
+            element(
+                "div",
+                "",
+                `Value: ${measurement(value, definition.unit)}`
+            ),
+
+            element(
+                "div",
+                "muted",
+                `Status: ${metadata?.status || "Unknown"}`
+            ),
+
+            element(
+                "div",
+                "muted",
+                `Sensor age: ${measurement(metadata?.age_ms, "ms", 0)}`
+            )
+        );
+
+        tooltip.hidden = false;
+
+        tooltip.style.left = Math.max(
+            0,
+            Math.min(
+                x + 12,
+                rect.width - tooltip.offsetWidth - 5
+            )
+        ) + "px";
+
+        tooltip.style.top = Math.max(
+            0,
+            Math.min(
+                y + 12,
+                rect.height - tooltip.offsetHeight
+            )
+        ) + "px";
+    }
+);
+
+
+$("sensorChart").addEventListener(
+    "mouseleave",
+    () => {
+        $("chartTooltip").hidden = true;
+    }
+);
+
+
+// ==========================================
+// DIAGNOSTIC EVENT TIMELINE
+// ==========================================
+
+function renderEvents() {
+
+    const root = $("eventTimeline");
+
+    root.replaceChildren();
+
+    $("eventCount").textContent =
+        `${state.events.length} recorded transitions`;
+
+    if (!state.events.length) {
+
+        root.appendChild(
+            element(
+                "div",
+                "empty",
+                "No diagnostic events recorded for this session."
+            )
+        );
+
+        return;
+    }
+
+    for (const event of state.events) {
+
+        let className = (
+            event.severity || ""
+        ).toLowerCase();
+
+        if (event.event_type === "Resolved") {
+            className = "resolved";
+        }
+
+        const card = element(
+            "div",
+            "event " + className
+        );
+
+        const title = (
+            event.title || event.fault_code
+        );
+
+        card.append(
+
+            element(
+                "div",
+                "event-title",
+                `${title} — ${event.event_type}`
+            ),
+
+            element(
+                "div",
+                "event-meta",
+                `${event.severity} · ${event.fault_code}`
+            ),
+
+            element(
+                "div",
+                "event-meta",
+                `Device uptime: ${
+                    formatDuration(event.event_uptime_ms / 1000)
+                } · ${event.event_filename}`
+            )
+        );
+
+        if (event.description) {
+
+            card.appendChild(
+                element(
+                    "div",
+                    "",
+                    event.description
+                )
+            );
+        }
+
+        if (Number.isFinite(event.measured_value)) {
+
+            card.appendChild(
+                element(
+                    "div",
+                    "caption",
+                    `Measured value: ${
+                        formatNumber(event.measured_value)
+                    } · Threshold: ${
+                        formatNumber(event.threshold_value)
+                    }`
+                )
+            );
+        }
+
+        if (event.recommendation) {
+
+            card.appendChild(
+                element(
+                    "div",
+                    "caption",
+                    event.recommendation
+                )
+            );
+        }
+
+        root.appendChild(card);
+    }
+}
+
+
+// ==========================================
+// SENSOR DATA QUALITY
+// ==========================================
+
+function renderSensorStatistics() {
+
+    if (!state.statistics) {
+        return;
+    }
+
+    const body = $("sensorStatisticsBody");
+
+    const statistics = (
+        state.statistics.sensor_statistics || {}
+    );
+
+    const search = $("sensorSearch")
+        .value.trim().toLowerCase();
+
+    body.replaceChildren();
+
+    for (const definition of state.definitions) {
+
+        if (
+            search
+            && !definition.label.toLowerCase().includes(search)
+            && !definition.field.toLowerCase().includes(search)
+        ) {
+            continue;
+        }
+
+        const sensor = statistics[definition.field];
+
+        if (!sensor) {
+            continue;
+        }
+
+        const row = element("tr");
+
+        addCell(row, definition.label);
+        addCell(row, definition.unit);
+        addCell(row, formatNumber(sensor.minimum));
+        addCell(row, formatNumber(sensor.maximum));
+        addCell(row, formatNumber(sensor.average));
+
+        addCell(
+            row,
+            `${sensor.valid_samples} / ${sensor.total_samples}`
+        );
+
+        const availability = addCell(
+            row,
+            measurement(sensor.availability_pct, "%")
+        );
+
+        const track = element(
+            "div",
+            "progress-track"
+        );
+
+        const fill = element(
+            "div",
+            "progress-fill"
+        );
+
+        const percent = Number.isFinite(
+            sensor.availability_pct
+        ) ? Math.max(
+            0,
+            Math.min(100, sensor.availability_pct)
+        ) : 0;
+
+        fill.style.width = `${percent}%`;
+
+        fill.style.background = percent >= 95
+            ? colors.green
+            : percent >= 50
+                ? colors.orange
+                : colors.red;
+
+        track.appendChild(fill);
+        availability.appendChild(track);
+
+        body.appendChild(row);
+    }
+
+    if (!body.children.length) {
+
+        emptyTable(
+            body,
+            7,
+            "No matching sensor statistics."
+        );
+    }
+}
+
+
+// ==========================================
+// PAGE CONTROLS
+// ==========================================
+
+async function refreshDashboard() {
+
+    clearError();
+
+    $("refreshButton").disabled = true;
+
+    setStatus("Loading historical data...", "blue");
+
+    try {
+
+        await Promise.all([
+            loadSummary(),
+            loadDefinitions()
+        ]);
+
+        await loadSessions();
+
+        if (!state.sessions.length) {
+
+            setStatus(
+                "Historical API online",
+                "green"
+            );
+        }
+
+    } catch (error) {
+
+        showError(error.message);
+
+        setStatus(
+            "Historical API unavailable",
+            "red"
+        );
+
+    } finally {
+
+        $("refreshButton").disabled = false;
+    }
+}
+
+
+async function changeLibrary() {
+
+    clearError();
+
+    try {
+
+        await loadSessions();
+
+    } catch (error) {
+
+        showError(error.message);
+    }
+}
+
+
+$("refreshButton").addEventListener(
+    "click",
+    refreshDashboard
+);
+
+
+$("sourceFilter").addEventListener(
+    "change",
+    () => {
+
+        state.pageOffset = 0;
+
+        changeLibrary();
+    }
+);
+
+
+$("previousPage").addEventListener(
+    "click",
+    () => {
+
+        state.pageOffset = Math.max(
+            0,
+            state.pageOffset - state.pageSize
+        );
+
+        changeLibrary();
+    }
+);
+
+
+$("nextPage").addEventListener(
+    "click",
+    () => {
+
+        state.pageOffset += state.pageSize;
+
+        changeLibrary();
+    }
+);
+
+
+$("sensorSelect").addEventListener(
+    "change",
+    renderSensorExplorer
+);
+
+
+$("sensorSearch").addEventListener(
+    "input",
+    renderSensorStatistics
+);
+
+
+window.addEventListener(
+    "resize",
+    renderAllCharts
+);
+
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+refreshDashboard();
+
+</script>
+
+</body>
+</html>

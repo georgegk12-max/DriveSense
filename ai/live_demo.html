@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveSense | Live Intelligence</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #080e19;
+    --panel: #111b2a;
+    --border: #233247;
+    --text: #edf4ff;
+    --muted: #8c9db3;
+    --blue: #38bdf8;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 26px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.brand {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.brand span { color: var(--blue); }
+
+.subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.grid {
+    display: grid;
+    gap: 15px;
+}
+
+.metrics {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.gauge {
+    width: 100%;
+    max-width: 240px;
+    display: block;
+    margin: auto;
+}
+
+.gauge-track {
+    fill: none;
+    stroke: #26354a;
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 9;
+    stroke-linecap: round;
+    transition: stroke-dasharray .35s ease;
+}
+
+.metric-value {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    margin: 16px 0 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.muted { color: var(--muted); }
+.green { color: var(--green); }
+.amber { color: var(--amber); }
+.red { color: var(--red); }
+.blue { color: var(--blue); }
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+button, select {
+    border: 1px solid #34465e;
+    background: #182538;
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #263b53;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+button.selected {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+button.primary {
+    background: #075985;
+    border-color: #0284c7;
+}
+
+button.fault {
+    color: var(--amber);
+}
+
+.status {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.dot {
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.dot.running {
+    background: var(--green);
+    box-shadow: 0 0 14px var(--green);
+}
+
+.warning {
+    margin: 16px 0;
+    border: 1px solid #225043;
+    background: #10251f;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.warning.alert {
+    border-color: #94621c;
+    background: #2b2114;
+}
+
+.warning.critical {
+    border-color: #9f3434;
+    background: #32191c;
+}
+
+.warning h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.warning p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.risks {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.score {
+    font-size: 34px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.track {
+    position: relative;
+    height: 7px;
+    background: #29384b;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.fill {
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+    border-radius: 5px;
+    transition: width .3s;
+}
+
+.threshold {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    top: -4px;
+    background: white;
+}
+
+.risk-detail {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.charts {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 16px;
+}
+
+canvas {
+    width: 100%;
+    height: 230px;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.events {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.event {
+    display: grid;
+    grid-template-columns: 55px 100px 1fr;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    font-size: 12px;
+}
+
+.footer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 22px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .risks, .charts { grid-template-columns: 1fr; }
+    main { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <div>
+        <div class="brand">DRIVE<span>SENSE</span></div>
+        <div class="subtitle">
+            LIVE PREDICTIVE INTELLIGENCE
+        </div>
+    </div>
+
+    <div class="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="runStatus">Connecting...</span>
+        <span class="muted">|</span>
+        <span id="clock">00:00</span>
+    </div>
+</header>
+
+<div class="controls">
+    <button class="primary" onclick="sendLiveCommand('start')">
+        ▶ Start drive
+    </button>
+
+    <button onclick="sendLiveCommand('pause')">
+        Ⅱ Pause
+    </button>
+
+    <button onclick="sendLiveCommand('reset')">
+        Reset
+    </button>
+
+    <select id="speedSelect"
+            onchange="sendLiveCommand('speed/' + this.value)">
+        <option value="1">1× Real time</option>
+        <option value="2">2× Speed</option>
+        <option value="5" selected>5× Speed</option>
+        <option value="10">10× Speed</option>
+    </select>
+</div>
+
+<div class="controls">
+    <button data-mode="normal"
+            onclick="setMode('normal')">
+        Normal operation
+    </button>
+
+    <button class="fault"
+            data-mode="overheating"
+            onclick="setMode('overheating')">
+        Inject overheating
+    </button>
+
+    <button class="fault"
+            data-mode="low_voltage"
+            onclick="setMode('low_voltage')">
+        Inject low voltage
+    </button>
+
+    <button class="fault"
+            data-mode="high_voltage"
+            onclick="setMode('high_voltage')">
+        Inject high voltage
+    </button>
+
+    <button class="fault"
+            data-mode="sensor_failure"
+            onclick="setMode('sensor_failure')">
+        Sensor failure
+    </button>
+</div>
+
+<div class="grid metrics">
+
+    <div class="panel">
+        <div class="label">VEHICLE SPEED</div>
+
+        <svg class="gauge" viewBox="0 0 160 110">
+            <path class="gauge-track"
+                  d="M15 85 A65 65 0 0 1 145 85"/>
+
+            <path class="gauge-fill"
+                  id="speedArc"
+                  pathLength="100"
+                  stroke-dasharray="0 100"
+                  d="M15 85 A65 65 0 0 1 145 85"/>
+
+            <text id="speedValue"
+                  x="80" y="72"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="40"
+                  font-weight="700">--</text>
+
+            <text x="80" y="94"
+                  text-anchor="middle"
+                  fill="#8c9db3"
+                  font-size="11">MPH</text>
+        </svg>
+    </div>
+
+    <div class="panel">
+        <div class="label">ENGINE SPEED</div>
+
+        <svg class="gauge" viewBox="0 0 160 110">
+            <path class="gauge-track"
+                  d="M15 85 A65 65 0 0 1 145 85"/>
+
+            <path class="gauge-fill"
+                  id="rpmArc"
+                  pathLength="100"
+                  stroke-dasharray="0 100"
+                  d="M15 85 A65 65 0 0 1 145 85"/>
+
+            <text id="rpmValue"
+                  x="80" y="72"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="34"
+                  font-weight="700">--</text>
+
+            <text x="80" y="94"
+                  text-anchor="middle"
+                  fill="#8c9db3"
+                  font-size="11">RPM</text>
+        </svg>
+    </div>
+
+    <div class="panel">
+        <div class="label">COOLANT TEMPERATURE</div>
+        <div class="metric-value" id="coolant">--</div>
+        <div class="muted" id="coolantDetail">
+            Awaiting telemetry
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="label">CHARGING VOLTAGE</div>
+        <div class="metric-value" id="voltage">--</div>
+        <div class="muted" id="voltageDetail">
+            Awaiting telemetry
+        </div>
+    </div>
+
+</div>
+
+<div class="warning" id="warningPanel">
+    <h2 id="warningTitle">System standby</h2>
+    <p id="warningDescription">
+        Start a simulated drive to collect telemetry.
+    </p>
+</div>
+
+<p id="qualityDetail" role="status"></p>
+<div class="grid risks" id="riskCards"></div>
+
+<div class="grid charts">
+
+    <div class="panel">
+        <div class="label">
+            COOLANT TEMPERATURE & PROJECTION
+        </div>
+
+        <canvas id="coolantChart"></canvas>
+
+        <div class="legend">
+            <span class="blue">━ Measured</span>
+            <span class="amber">┄ 60s projection</span>
+            <span class="red">┄ Threshold</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="label">
+            CHARGING VOLTAGE & PROJECTION
+        </div>
+
+        <canvas id="voltageChart"></canvas>
+
+        <div class="legend">
+            <span class="blue">━ Measured</span>
+            <span class="amber">┄ 60s projection</span>
+            <span class="red">┄ Thresholds</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="panel" style="margin-top:16px">
+    <div class="label">PREDICTIVE PERFORMANCE</div>
+    <div class="metric-value green" id="leadTime">--</div>
+    <div class="muted" id="leadDetail">
+        Waiting for a prediction followed by a demo diagnostic.
+    </div>
+</div>
+
+<div class="panel" style="margin-top:16px">
+    <div class="label">SYSTEM EVENT TIMELINE</div>
+    <div class="events" id="events"></div>
+</div>
+
+<div class="footer">
+    DRIVESENSE V1 · EXPERIMENTAL MODEL 0.1.0<br>
+    Synthetic telemetry only. AI scores are not calibrated
+    probabilities. Trend projections are not guaranteed forecasts.
+    Demo diagnostics are simplified and are not the complete
+    firmware diagnostic engine. Not validated for real vehicle use.
+</div>
+
+</main>
+
+<script>
+const targets = [
+    ["overheating_risk", "ENGINE OVERHEATING"],
+    ["low_voltage_risk", "LOW CHARGING VOLTAGE"],
+    ["high_voltage_risk", "HIGH CHARGING VOLTAGE"]
+];
+
+const $ = id => document.getElementById(id);
+
+let latestState = null;
+let commandQueue = Promise.resolve();
+
+function finite(value) {
+    return typeof value === "number"
+        && Number.isFinite(value);
+}
+
+function format(value, digits = 1) {
+    return finite(value)
+        ? value.toFixed(digits)
+        : "--";
+}
+
+function clock(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    return String(minutes).padStart(2, "0")
+        + ":"
+        + String(seconds % 60).padStart(2, "0");
+}
+
+function sendLiveCommand(path) {
+    // Keep rapid button presses in order, including pause followed by reset.
+    commandQueue = commandQueue.then(async () => {
+        const response = await fetch("/api/live/" + path, {
+            method: "POST",
+            signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error("Command failed: " + path);
+    }).catch(error => {
+        $("runStatus").textContent = error.message;
+    });
+    return commandQueue;
+}
+
+function setMode(mode) {
+    sendLiveCommand("mode/" + mode);
+}
+
+function createRiskCards() {
+    for (const [key, label] of targets) {
+        const card = document.createElement("div");
+
+        card.className = "panel";
+
+        card.innerHTML = `
+            <div class="label">${label}</div>
+            <div class="score" id="${key}_score">--</div>
+            <div class="track">
+                <div class="fill" id="${key}_fill"></div>
+                <div class="threshold"
+                     id="${key}_threshold"
+                     style="display:none"></div>
+            </div>
+            <div class="risk-detail" id="${key}_detail">
+                Collecting observations
+            </div>
+        `;
+
+        $("riskCards").appendChild(card);
+    }
+}
+
+function gauge(arc, value, maximum) {
+    const ratio = finite(value)
+        ? Math.max(0, Math.min(100, value / maximum * 100))
+        : 0;
+
+    $(arc).setAttribute(
+        "stroke-dasharray",
+        `${ratio} 100`
+    );
+}
+
+function renderRisk(key, risk) {
+    const score = $(key + "_score");
+    const fill = $(key + "_fill");
+    const marker = $(key + "_threshold");
+    const detail = $(key + "_detail");
+
+    if (!risk) {
+        score.textContent = "--";
+        score.className = "score muted";
+        fill.style.width = "0%";
+        marker.style.display = "none";
+        detail.textContent = "Prediction unavailable";
+        return;
+    }
+
+    score.textContent = format(
+        risk.prediction_score,
+        4
+    );
+
+    score.className = "score " + (
+        risk.active ? "amber" : "blue"
+    );
+
+    fill.style.width =
+        (risk.prediction_score * 100) + "%";
+
+    fill.style.background = risk.active
+        ? "#fbbf24"
+        : "#38bdf8";
+
+    marker.style.display = "block";
+    marker.style.left =
+        (risk.ai_threshold * 100) + "%";
+
+    detail.textContent =
+        `Threshold: ${format(risk.ai_threshold, 4)}`
+        + ` · Projection: ${format(risk.projected_value)}`
+        + ` ${risk.unit}`
+        + ` · Persistence: ${risk.consecutive_predictions}`
+        + `/${risk.required_predictions}`
+        + (risk.active ? " · WARNING ACTIVE" : "");
+}
+
+function drawChart(
+    id,
+    history,
+    field,
+    projection,
+    thresholds,
+    defaultMin,
+    defaultMax,
+    unit
+) {
+    const canvas = $(id);
+    const rect = canvas.getBoundingClientRect();
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.max(1, rect.width * ratio);
+    canvas.height = Math.max(1, rect.height * ratio);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.scale(ratio, ratio);
+
+    const width = rect.width;
+    const height = rect.height;
+
+    const left = 45;
+    const right = width - 12;
+    const top = 12;
+    const bottom = height - 26;
+
+    const rows = history.slice(-120);
+
+    const values = rows
+        .map(row => row[field])
+        .filter(finite);
+
+    const points = [
+        ...values,
+        ...thresholds,
+        defaultMin,
+        defaultMax
+    ];
+
+    if (projection && finite(projection.value)) {
+        points.push(projection.value);
+    }
+
+    const minimum = Math.min(...points);
+    const maximum = Math.max(...points);
+
+    const start = rows.length
+        ? rows[0].second
+        : 0;
+
+    const end = rows.length
+        ? rows[rows.length - 1].second
+        : 0;
+
+    const finish = Math.max(start + 60, end + 60);
+
+    const x = second =>
+        left + (second - start)
+        / (finish - start)
+        * (right - left);
+
+    const y = value =>
+        bottom - (value - minimum)
+        / Math.max(0.01, maximum - minimum)
+        * (bottom - top);
+
+    ctx.font = "10px Segoe UI";
+
+    for (let i = 0; i <= 4; i++) {
+        const value = minimum
+            + (maximum - minimum) * i / 4;
+
+        ctx.strokeStyle = "#26354a";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y(value));
+        ctx.lineTo(right, y(value));
+        ctx.stroke();
+
+        ctx.fillStyle = "#8c9db3";
+        ctx.fillText(
+            value.toFixed(unit === "V" ? 1 : 0) + unit,
+            2,
+            y(value) + 3
+        );
+    }
+
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = "#f87171";
+
+    for (const threshold of thresholds) {
+        ctx.beginPath();
+        ctx.moveTo(left, y(threshold));
+        ctx.lineTo(right, y(threshold));
+        ctx.stroke();
+    }
+
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+    let connected = false;
+
+    for (const row of rows) {
+        const value = row[field];
+
+        if (!finite(value)) {
+            connected = false;
+            continue;
+        }
+
+        if (!connected) {
+            ctx.moveTo(x(row.second), y(value));
+        } else {
+            ctx.lineTo(x(row.second), y(value));
+        }
+
+        connected = true;
+    }
+
+    ctx.stroke();
+
+    if (
+        projection
+        && finite(projection.current)
+        && finite(projection.value)
+        && projection.second >= start
+    ) {
+        ctx.strokeStyle = "#fbbf24";
+        ctx.setLineDash([6, 5]);
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            x(projection.second),
+            y(projection.current)
+        );
+
+        ctx.lineTo(
+            x(projection.second + 60),
+            y(projection.value)
+        );
+
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    ctx.fillStyle = "#8c9db3";
+
+    ctx.fillText(clock(start), left, height - 5);
+
+    ctx.textAlign = "right";
+    ctx.fillText(
+        "Now + 60s",
+        right,
+        height - 5
+    );
+}
+
+function render(state) {
+    latestState = state;
+
+    const telemetry = state.telemetry || {};
+
+    const prediction = state.prediction || {};
+
+    const risks = prediction.status === "ready"
+        ? prediction.targets
+        : {};
+
+    const warnings = prediction.active_warnings || [];
+
+    $("clock").textContent =
+        clock(state.elapsed_seconds);
+
+    $("statusDot").className =
+        "dot" + (state.running ? " running" : "");
+
+    $("runStatus").textContent = state.error
+        ? "Simulation error"
+        : state.running
+            ? `Running · ${state.simulation_speed}×`
+            : "Paused";
+
+    $("speedSelect").value =
+        state.simulation_speed;
+
+    document.querySelectorAll("[data-mode]")
+        .forEach(button => {
+            button.classList.toggle(
+                "selected",
+                button.dataset.mode === state.mode
+            );
+        });
+
+    $("speedValue").textContent =
+        format(telemetry.speed_mph, 0);
+
+    $("rpmValue").textContent =
+        format(telemetry.engine_rpm, 0);
+
+    gauge("speedArc", telemetry.speed_mph, 120);
+    gauge("rpmArc", telemetry.engine_rpm, 7000);
+
+    const coolant = telemetry.coolant_temp_f;
+    const voltage = telemetry.adapter_voltage;
+
+    $("coolant").textContent = finite(coolant)
+        ? format(coolant) + "°F"
+        : "--";
+
+    $("voltage").textContent = finite(voltage)
+        ? format(voltage, 2) + " V"
+        : "--";
+
+    $("coolant").className = "metric-value " + (
+        !finite(coolant) ? "muted"
+        : coolant >= 230 ? "red"
+        : coolant >= 210 ? "amber"
+        : "green"
+    );
+
+    $("voltage").className = "metric-value " + (
+        !finite(voltage) ? "muted"
+        : voltage <= 12 || voltage >= 15.2
+            ? "red"
+            : "green"
+    );
+
+    $("coolantDetail").textContent =
+        finite(coolant)
+            ? "Warning threshold: 230°F"
+            : "Sensor reading unavailable";
+
+    $("voltageDetail").textContent =
+        finite(voltage)
+            ? "Demo thresholds: 12.0–15.2 V"
+            : "Sensor reading unavailable";
+
+    const activeDiagnostics = Object.entries(
+        state.diagnostics
+    ).filter(([key, active]) => active);
+
+    const partial = Object.entries(prediction.incomplete_sensors || {})
+        .map(([name, fraction]) => name + " " + Math.round(fraction * 100) + "%");
+    const changes = prediction.unusual_changes || [];
+    $("qualityDetail").textContent = [
+        partial.length ? "Partial coverage: " + partial.join(", ") : "",
+        changes.length ? "Unusual change: " + changes.join(", ") : ""
+    ].filter(Boolean).join(" | ");
+
+    const panel = $("warningPanel");
+
+    panel.className = "warning";
+
+    if (state.error) {
+        panel.classList.add("critical");
+        $("warningTitle").textContent =
+            "Simulation error";
+        $("warningDescription").textContent =
+            state.error;
+
+    } else if (activeDiagnostics.length) {
+        panel.classList.add("critical");
+
+        $("warningTitle").textContent =
+            "DEMO DIAGNOSTIC ACTIVE";
+
+        $("warningDescription").textContent =
+            activeDiagnostics
+                .map(([key]) =>
+                    key.replaceAll("_", " ")
+                )
+                .join(" · ");
+
+    } else if (warnings.length) {
+        panel.classList.add("alert");
+
+        $("warningTitle").textContent =
+            "PREDICTIVE WARNING";
+
+        $("warningDescription").textContent =
+            warnings.map(key =>
+                risks[key]?.display_name || key
+            ).join(" · ")
+            + " — projected threshold crossing "
+            + "within the prediction horizon.";
+
+    } else if (
+        prediction.status === "insufficient_data"
+    ) {
+        panel.classList.add("alert");
+
+        $("warningTitle").textContent =
+            "Prediction suspended";
+
+        $("warningDescription").textContent =
+            "Insufficient sensor availability. "
+            + "Waiting for valid telemetry.";
+
+    } else if (
+        prediction.status === "warming_up"
+    ) {
+        $("warningTitle").textContent =
+            "Collecting observation window";
+
+        $("warningDescription").textContent =
+            `${prediction.observation_samples}`
+            + `/${prediction.required_samples}`
+            + " observations collected.";
+
+    } else if (prediction.status === "ready") {
+        $("warningTitle").textContent =
+            "No active predictive warnings";
+
+        $("warningDescription").textContent =
+            `${prediction.predictions_generated}`
+            + " predictions generated · "
+            + `${format(
+                prediction.minimum_sensor_availability * 100,
+                0
+            )}% minimum sensor coverage`;
+
+    } else {
+        $("warningTitle").textContent =
+            "System standby";
+
+        $("warningDescription").textContent =
+            "Start a simulated drive.";
+    }
+
+    for (const [key] of targets) {
+        renderRisk(key, risks[key]);
+    }
+
+    function projection(key) {
+        const risk = risks[key];
+
+        if (!risk) return null;
+
+        return {
+            current: risk.current_value,
+            value: risk.projected_value,
+            second: prediction.timestamp
+        };
+    }
+
+    drawChart(
+        "coolantChart",
+        state.history,
+        "coolant",
+        projection("overheating_risk"),
+        [230, 250],
+        180,
+        260,
+        "°"
+    );
+
+    drawChart(
+        "voltageChart",
+        state.history,
+        "voltage",
+        projection("low_voltage_risk"),
+        [12, 15.2],
+        10,
+        17,
+        "V"
+    );
+
+    const leads = Object.entries(state.lead_times);
+
+    if (leads.length) {
+        const [target, seconds] =
+            leads[leads.length - 1];
+
+        $("leadTime").textContent = seconds + "s";
+
+        $("leadDetail").textContent =
+            "Warning-to-demo-diagnostic lead time: "
+            + target.replaceAll("_", " ");
+    } else {
+        $("leadTime").textContent = "--";
+
+        $("leadDetail").textContent =
+            "Waiting for a prediction followed "
+            + "by a demo diagnostic.";
+    }
+
+    const container = $("events");
+
+    container.replaceChildren();
+
+    for (const event of [...state.events].reverse()) {
+        const row = document.createElement("div");
+
+        row.className = "event";
+
+        const time = document.createElement("span");
+        time.className = "muted";
+        time.textContent = clock(event.second);
+
+        const category = document.createElement("span");
+
+        category.className =
+            event.category === "diagnostic" ? "red"
+            : event.category === "prediction" ? "amber"
+            : event.category === "performance" ? "green"
+            : "blue";
+
+        category.textContent =
+            event.category.toUpperCase();
+
+        const message = document.createElement("span");
+
+        message.textContent = event.message;
+
+        row.append(time, category, message);
+
+        container.appendChild(row);
+    }
+}
+
+async function poll() {
+    try {
+        const response = await fetch(
+            "/api/live/status",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Server unavailable");
+        }
+
+        render(await response.json());
+
+    } catch (error) {
+        $("runStatus").textContent =
+            "Disconnected";
+
+        $("statusDot").className = "dot";
+
+        $("warningPanel").className =
+            "warning alert";
+
+        $("warningTitle").textContent =
+            "Connection lost";
+
+        $("warningDescription").textContent =
+            "Displayed telemetry may be stale.";
+    }
+
+    setTimeout(poll, 250);
+}
+
+createRiskCards();
+poll();
+
+window.addEventListener("resize", () => {
+    if (latestState) render(latestState);
+});
+</script>
+</body>
+</html>
